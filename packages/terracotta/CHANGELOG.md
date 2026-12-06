@@ -1,5 +1,11 @@
 # terracotta
 
+## 2.0.1
+
+### Patch Changes
+
+- 3e803f3: The README, the package homepage and the `@see` links in the type declarations now point to the documentation site at https://terracotta-docs.pages.dev.
+
 ## 2.0.0
 
 ### Major Changes
