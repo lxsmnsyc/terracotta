@@ -29,7 +29,7 @@ export type CommandOptionsProps<V, T extends ValidComponent = 'ul'> = HeadlessPr
  *
  * Renders a `<ul>` by default.
  *
- * @see {@link https://github.com/lxsmnsyc/terracotta/blob/main/docs/components/command.md}
+ * @see {@link https://terracotta-docs.pages.dev/components/command}
  */
 export function CommandOptions<V, T extends ValidComponent = 'ul'>(
   props: CommandOptionsProps<V, T>,

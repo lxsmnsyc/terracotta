@@ -54,7 +54,7 @@ function isDialogUncontrolled<T extends ValidComponent = 'div'>(
  *
  * Renders a `<div>` by default.
  *
- * @see {@link https://github.com/lxsmnsyc/terracotta/blob/main/docs/components/dialog.md}
+ * @see {@link https://terracotta-docs.pages.dev/components/dialog}
  */
 export function Dialog<T extends ValidComponent = 'div'>(props: DialogProps<T>): JSX.Element {
   const ownerID = createUniqueId();

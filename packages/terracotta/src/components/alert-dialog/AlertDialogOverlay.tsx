@@ -23,7 +23,7 @@ export type AlertDialogOverlayProps<T extends ValidComponent = 'div'> = Headless
  *
  * Renders a `<div>` by default.
  *
- * @see {@link https://github.com/lxsmnsyc/terracotta/blob/main/docs/components/alert-dialog.md}
+ * @see {@link https://terracotta-docs.pages.dev/components/alert-dialog}
  */
 export function AlertDialogOverlay<T extends ValidComponent = 'div'>(
   props: AlertDialogOverlayProps<T>,

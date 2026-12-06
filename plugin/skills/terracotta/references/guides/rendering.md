@@ -27,7 +27,7 @@ the keyboard handling that a native `<button>` would have given you.
 ## Prop passthrough
 
 Props that a component does not use itself are forwarded to the rendered
-element. That includes `class`, `classList`, `style`, `id` and DOM event
+element. That includes `class`, `style`, `id` and DOM event
 handlers. Terracotta strips its own props (`value`, `disabled`, `unmount`, …)
 first, so they never show up in the DOM as stray attributes.
 

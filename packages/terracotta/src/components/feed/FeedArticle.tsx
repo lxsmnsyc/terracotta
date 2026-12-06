@@ -18,7 +18,7 @@ export type FeedArticleProps<T extends ValidComponent = 'article'> = HeadlessPro
  *
  * Renders an `<article>` by default.
  *
- * @see {@link https://github.com/lxsmnsyc/terracotta/blob/main/docs/components/feed.md}
+ * @see {@link https://terracotta-docs.pages.dev/components/feed}
  */
 export function FeedArticle<T extends ValidComponent = 'article'>(
   props: FeedArticleProps<T>,

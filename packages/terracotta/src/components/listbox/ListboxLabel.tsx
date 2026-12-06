@@ -23,7 +23,7 @@ export type ListboxLabelProps<T extends ValidComponent = 'label'> = HeadlessProp
  *
  * Renders a `<label>` by default.
  *
- * @see {@link https://github.com/lxsmnsyc/terracotta/blob/main/docs/components/listbox.md}
+ * @see {@link https://terracotta-docs.pages.dev/components/listbox}
  */
 export function ListboxLabel<T extends ValidComponent = 'label'>(
   props: ListboxLabelProps<T>,

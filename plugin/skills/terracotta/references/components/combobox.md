@@ -150,7 +150,7 @@ query:
 ```tsx
 <ComboboxOption class="combobox-option" value={person}>
   {state => (
-    <span classList={{ 'combobox-hit': state.matches() }}>{person.name}</span>
+    <span class={{ 'combobox-hit': state.matches() }}>{person.name}</span>
   )}
 </ComboboxOption>
 ```
@@ -261,7 +261,7 @@ debounced.
 | `ComboboxOption` | `tc-active` | This option is virtually focused |
 | `ComboboxOption` | `tc-disabled` | This option or the combobox is disabled |
 
-`tc-has-query` is the container-level counterpart of `tc-matches`. It is present
+`tc-has-query` is on the label, the input and the options list. It is present
 whenever the query is non-empty, which makes "clear" affordances easy.
 
 ### Styling
@@ -278,8 +278,9 @@ whenever the query is non-empty, which makes "clear" affordances easy.
 /* Popup state on the input */
 [tc-combobox-input][tc-expanded] { border-end-start-radius: 0; border-end-end-radius: 0; }
 
-/* Show a clear button only while there is a query */
-[tc-combobox]:not([tc-has-query]) .combobox-clear { display: none; }
+/* Show a clear button only while there is a query.
+   The button must be a later sibling of the input. */
+[tc-combobox-input]:not([tc-has-query]) ~ .combobox-clear { display: none; }
 
 /* With unmount={false} on the options */
 [tc-combobox-options]:not([tc-expanded]) { display: none; }

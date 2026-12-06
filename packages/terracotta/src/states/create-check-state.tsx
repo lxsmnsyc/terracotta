@@ -34,7 +34,7 @@ export interface CheckStateProperties {
  *
  * Pass `defaultChecked` for uncontrolled state or `checked` for controlled.
  *
- * @see {@link https://github.com/lxsmnsyc/terracotta/blob/main/docs/states.md#check-state}
+ * @see {@link https://terracotta-docs.pages.dev/states#check-state}
  */
 export function createCheckState(options: CheckStateOptions): CheckStateProperties {
   // Reference to the signal read
@@ -121,7 +121,7 @@ export function CheckStateProvider(props: CheckStateProviderProps): JSX.Element 
 /**
  * Reads the nearest check state from context. Throws when there is none.
  *
- * @see {@link https://github.com/lxsmnsyc/terracotta/blob/main/docs/states.md#check-state}
+ * @see {@link https://terracotta-docs.pages.dev/states#check-state}
  */
 export function useCheckState(): CheckStateProperties {
   const ctx = useContext(CheckStateContext);
@@ -133,7 +133,7 @@ export function useCheckState(): CheckStateProperties {
  * Passes the nearest check state to a render prop. A function child is treated
  * as a render prop only when it declares exactly one parameter.
  *
- * @see {@link https://github.com/lxsmnsyc/terracotta/blob/main/docs/states.md#check-state}
+ * @see {@link https://terracotta-docs.pages.dev/states#check-state}
  */
 export function CheckStateChild(props: CheckStateRenderProps): JSX.Element {
   const state = useCheckState();

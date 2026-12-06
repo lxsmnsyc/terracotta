@@ -17,7 +17,7 @@ export type BreadcrumbProps<T extends ValidComponent = 'nav'> = HeadlessProps<T>
  *
  * Renders a `<nav>` by default.
  *
- * @see {@link https://github.com/lxsmnsyc/terracotta/blob/main/docs/components/breadcrumb.md}
+ * @see {@link https://terracotta-docs.pages.dev/components/breadcrumb}
  */
 export function Breadcrumb<T extends ValidComponent = 'nav'>(
   props: BreadcrumbProps<T>,
@@ -40,7 +40,7 @@ export type BreadcrumbListProps<T extends ValidComponent = 'ol'> = HeadlessProps
  *
  * Renders an `<ol>` by default.
  *
- * @see {@link https://github.com/lxsmnsyc/terracotta/blob/main/docs/components/breadcrumb.md}
+ * @see {@link https://terracotta-docs.pages.dev/components/breadcrumb}
  */
 export function BreadcrumbList<T extends ValidComponent = 'ol'>(
   props: BreadcrumbListProps<T>,
@@ -57,7 +57,7 @@ export type BreadcrumbItemProps<T extends ValidComponent = 'li'> = HeadlessProps
  *
  * Renders an `<li>` by default.
  *
- * @see {@link https://github.com/lxsmnsyc/terracotta/blob/main/docs/components/breadcrumb.md}
+ * @see {@link https://terracotta-docs.pages.dev/components/breadcrumb}
  */
 export function BreadcrumbItem<T extends ValidComponent = 'li'>(
   props: BreadcrumbItemProps<T>,
@@ -80,7 +80,7 @@ export type BreadcrumbLinkProps<T extends ValidComponent = 'a'> = HeadlessProps<
  *
  * Renders an `<a>` by default.
  *
- * @see {@link https://github.com/lxsmnsyc/terracotta/blob/main/docs/components/breadcrumb.md}
+ * @see {@link https://terracotta-docs.pages.dev/components/breadcrumb}
  */
 export function BreadcrumbLink<T extends ValidComponent = 'a'>(
   props: BreadcrumbLinkProps<T>,

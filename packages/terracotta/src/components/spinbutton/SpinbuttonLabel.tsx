@@ -12,7 +12,7 @@ export type SpinbuttonLabelProps<T extends ValidComponent = 'label'> = HeadlessP
  *
  * Renders a `<label>` by default.
  *
- * @see {@link https://github.com/lxsmnsyc/terracotta/blob/main/docs/components/spinbutton.md}
+ * @see {@link https://terracotta-docs.pages.dev/components/spinbutton}
  */
 export function SpinbuttonLabel<T extends ValidComponent = 'label'>(
   props: SpinbuttonLabelProps<T>,

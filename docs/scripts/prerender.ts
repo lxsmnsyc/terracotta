@@ -1,8 +1,13 @@
 /**
  * Prerenders every page of the built site into static HTML. `vite build`
  * writes the server handler to `dist/server`. This calls it for each route and
- * writes the answer into `dist/client`, which is what Vercel serves. The
- * client then hydrates the HTML.
+ * writes the answer into `dist/client`, which is what Cloudflare Pages serves.
+ * The client then hydrates the HTML.
+ *
+ * A route is written to `<route>.html`, and `/` to `index.html`. Pages serves
+ * `/about.html` at `/about` with no trailing slash, which is the URL every link
+ * and canonical tag uses. A `<route>/index.html` would be served at `/about/`
+ * instead, and `/about` would redirect there.
  *
  * The routes are the same ones the site has: the landing page, every page in
  * `content/nav.json`, and a frame for every demo in `src/demos`. A path no
@@ -77,6 +82,11 @@ async function render(handler: Handler, route: string): Promise<Response> {
   });
 }
 
+/** The file a route is written to, relative to `dist/client`. */
+function fileFor(route: string): string {
+  return route === '/' ? 'index.html' : `${route.slice(1)}.html`;
+}
+
 function write(file: string, html: string): void {
   mkdirSync(path.dirname(file), { recursive: true });
   writeFileSync(file, html);
@@ -93,7 +103,7 @@ for (const route of routes) {
   if (!response.ok) {
     throw new Error(`Prerendering ${route} failed: the handler answered ${response.status}`);
   }
-  write(path.join(CLIENT, route, 'index.html'), await response.text());
+  write(path.join(CLIENT, fileFor(route)), await response.text());
 }
 
 const missing = await render(handler, '/404');

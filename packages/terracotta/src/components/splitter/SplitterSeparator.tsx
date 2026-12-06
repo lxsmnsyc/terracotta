@@ -22,7 +22,7 @@ export type SplitterSeparatorProps<T extends ValidComponent = 'div'> = HeadlessP
  *
  * Renders a `<div>` by default.
  *
- * @see {@link https://github.com/lxsmnsyc/terracotta/blob/main/docs/components/splitter.md}
+ * @see {@link https://terracotta-docs.pages.dev/components/splitter}
  */
 export function SplitterSeparator<T extends ValidComponent = 'div'>(
   props: SplitterSeparatorProps<T>,

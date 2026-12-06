@@ -33,7 +33,7 @@ export type ContextMenuPanelProps<T extends ValidComponent = 'div'> = HeadlessPr
  *
  * Renders a `<div>` by default.
  *
- * @see {@link https://github.com/lxsmnsyc/terracotta/blob/main/docs/components/context-menu.md}
+ * @see {@link https://terracotta-docs.pages.dev/components/context-menu}
  */
 export function ContextMenuPanel<T extends ValidComponent = 'div'>(
   props: ContextMenuPanelProps<T>,

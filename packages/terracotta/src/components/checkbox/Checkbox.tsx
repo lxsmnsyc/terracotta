@@ -48,7 +48,7 @@ function isCheckboxUncontrolled<T extends ValidComponent = 'div'>(
  *
  * Renders a `<div>` by default.
  *
- * @see {@link https://github.com/lxsmnsyc/terracotta/blob/main/docs/components/checkbox.md}
+ * @see {@link https://terracotta-docs.pages.dev/components/checkbox}
  */
 export function Checkbox<T extends ValidComponent = 'div'>(props: CheckboxProps<T>): JSX.Element {
   const ownerID = createUniqueId();

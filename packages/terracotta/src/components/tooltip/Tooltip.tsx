@@ -64,7 +64,7 @@ const DEFAULT_CLOSE_DELAY = 100;
  *
  * Renders a `<div>` by default.
  *
- * @see {@link https://github.com/lxsmnsyc/terracotta/blob/main/docs/components/tooltip.md}
+ * @see {@link https://terracotta-docs.pages.dev/components/tooltip}
  */
 export function Tooltip<T extends ValidComponent = 'div'>(props: TooltipProps<T>): JSX.Element {
   const triggerID = createUniqueId();

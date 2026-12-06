@@ -18,7 +18,7 @@ export type CheckboxDescriptionProps<T extends ValidComponent = 'p'> = HeadlessP
  *
  * Renders a `<p>` by default.
  *
- * @see {@link https://github.com/lxsmnsyc/terracotta/blob/main/docs/components/checkbox.md}
+ * @see {@link https://terracotta-docs.pages.dev/components/checkbox}
  */
 export function CheckboxDescription<T extends ValidComponent = 'p'>(
   props: CheckboxDescriptionProps<T>,

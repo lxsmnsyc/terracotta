@@ -181,6 +181,5 @@ are forwarded like any other prop.
 | Attribute | Value |
 | --- | --- |
 | `role` | `"toolbar"` |
-| `tabindex` | `0` |
 | `aria-orientation` | `"horizontal"` or `"vertical"` |
 | `tc-toolbar` | `""` |

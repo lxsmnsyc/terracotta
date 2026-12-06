@@ -16,7 +16,7 @@ export const RadioGroupContext = createContext<RadioGroupContextData | null>(nul
  * generated ids for its label and description. Throws when called outside a
  * `RadioGroupOption`.
  *
- * @see {@link https://github.com/lxsmnsyc/terracotta/blob/main/docs/components/radio-group.md}
+ * @see {@link https://terracotta-docs.pages.dev/components/radio-group}
  */
 export function useRadioGroupContext(componentName: string): RadioGroupContextData {
   const context = useContext(RadioGroupContext);

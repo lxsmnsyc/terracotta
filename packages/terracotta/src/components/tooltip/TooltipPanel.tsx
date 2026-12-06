@@ -26,7 +26,7 @@ export type TooltipPanelProps<T extends ValidComponent = 'div'> = HeadlessPropsW
  *
  * Renders a `<div>` by default.
  *
- * @see {@link https://github.com/lxsmnsyc/terracotta/blob/main/docs/components/tooltip.md}
+ * @see {@link https://terracotta-docs.pages.dev/components/tooltip}
  */
 export function TooltipPanel<T extends ValidComponent = 'div'>(
   props: TooltipPanelProps<T>,

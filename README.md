@@ -47,6 +47,8 @@ Style it by selecting on state:
 
 ## Documentation
 
+The documentation lives at [terracotta-docs.pages.dev](https://terracotta-docs.pages.dev), with a live demo of every component. The links below open the source of each page.
+
 - [Getting started](./docs/content/guides/getting-started.md)
 - Guides: [rendering](./docs/content/guides/rendering.md),
   [state](./docs/content/guides/state.md),

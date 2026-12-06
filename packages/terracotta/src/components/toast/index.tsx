@@ -28,7 +28,7 @@ export type ToastProps<T extends ValidComponent = 'div'> = HeadlessProps<T>;
  *
  * Renders a `<div>` by default.
  *
- * @see {@link https://github.com/lxsmnsyc/terracotta/blob/main/docs/components/toast.md}
+ * @see {@link https://terracotta-docs.pages.dev/components/toast}
  */
 export function Toast<T extends ValidComponent = 'div'>(props: ToastProps<T>): JSX.Element {
   useToastContext('Toast');
@@ -50,7 +50,7 @@ export type ToasterProps<T extends ValidComponent = 'div'> = HeadlessProps<T>;
  *
  * Renders a `<div>` by default.
  *
- * @see {@link https://github.com/lxsmnsyc/terracotta/blob/main/docs/components/toast.md}
+ * @see {@link https://terracotta-docs.pages.dev/components/toast}
  */
 export function Toaster<T extends ValidComponent = 'div'>(props: ToasterProps<T>): JSX.Element {
   const ownerID = createUniqueId();
@@ -88,7 +88,7 @@ export type ToasterListener<T> = (queue: ToastData<T>[]) => void;
  * so any code can push a toast with `create`, drop one with `remove`, or empty
  * the queue with `clear`.
  *
- * @see {@link https://github.com/lxsmnsyc/terracotta/blob/main/docs/components/toast.md}
+ * @see {@link https://terracotta-docs.pages.dev/components/toast}
  */
 export class ToasterStore<T> {
   private static toasterID = 0;
@@ -151,7 +151,7 @@ export class ToasterStore<T> {
  * store is passed in rather than read from context, so the same queue can be
  * reached from anywhere in the app, including outside the component tree.
  *
- * @see {@link https://github.com/lxsmnsyc/terracotta/blob/main/docs/components/toast.md}
+ * @see {@link https://terracotta-docs.pages.dev/components/toast}
  */
 export function useToaster<T>(toaster: ToasterStore<T>): () => ToastData<T>[] {
   const [signal, setSignal] = createSignal(toaster.getQueue());

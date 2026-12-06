@@ -46,7 +46,7 @@ export type TreeGridProps<V, T extends ValidComponent = 'table'> = HeadlessProps
  *
  * Renders a `<table>` by default, with `role="treegrid"`.
  *
- * @see {@link https://github.com/lxsmnsyc/terracotta/blob/main/docs/components/treegrid.md}
+ * @see {@link https://terracotta-docs.pages.dev/components/treegrid}
  */
 export function TreeGrid<V, T extends ValidComponent = 'table'>(
   props: TreeGridProps<V, T>,

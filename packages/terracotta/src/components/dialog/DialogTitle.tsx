@@ -17,7 +17,7 @@ export type DialogTitleProps<T extends ValidComponent = 'h2'> = HeadlessPropsWit
  *
  * Renders an `<h2>` by default.
  *
- * @see {@link https://github.com/lxsmnsyc/terracotta/blob/main/docs/components/dialog.md}
+ * @see {@link https://terracotta-docs.pages.dev/components/dialog}
  */
 export function DialogTitle<T extends ValidComponent = 'h2'>(
   props: DialogTitleProps<T>,

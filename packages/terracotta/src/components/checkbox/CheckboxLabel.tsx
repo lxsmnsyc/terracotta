@@ -17,7 +17,7 @@ export type CheckboxLabelProps<T extends ValidComponent = 'label'> = HeadlessPro
  *
  * Renders a `<label>` by default.
  *
- * @see {@link https://github.com/lxsmnsyc/terracotta/blob/main/docs/components/checkbox.md}
+ * @see {@link https://terracotta-docs.pages.dev/components/checkbox}
  */
 export function CheckboxLabel<T extends ValidComponent = 'label'>(
   props: CheckboxLabelProps<T>,

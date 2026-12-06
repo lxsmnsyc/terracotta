@@ -292,7 +292,7 @@ function getProps<V, T extends ValidComponent = 'div'>(
  *
  * Renders a `<div>` by default.
  *
- * @see {@link https://github.com/lxsmnsyc/terracotta/blob/main/docs/components/combobox.md}
+ * @see {@link https://terracotta-docs.pages.dev/components/combobox}
  */
 export function Combobox<V, T extends ValidComponent = 'div'>(
   props: ComboboxProps<V, T>,

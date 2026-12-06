@@ -16,7 +16,7 @@ export type SplitterPaneProps<T extends ValidComponent = 'div'> = HeadlessPropsW
  *
  * Renders a `<div>` by default.
  *
- * @see {@link https://github.com/lxsmnsyc/terracotta/blob/main/docs/components/splitter.md}
+ * @see {@link https://terracotta-docs.pages.dev/components/splitter}
  */
 export function SplitterPane<T extends ValidComponent = 'div'>(
   props: SplitterPaneProps<T>,

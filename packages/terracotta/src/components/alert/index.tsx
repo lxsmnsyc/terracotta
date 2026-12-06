@@ -14,7 +14,7 @@ export type AlertProps<T extends ValidComponent = 'div'> = HeadlessProps<T>;
  *
  * Renders a `<div>` by default.
  *
- * @see {@link https://github.com/lxsmnsyc/terracotta/blob/main/docs/components/alert.md}
+ * @see {@link https://terracotta-docs.pages.dev/components/alert}
  */
 export function Alert<T extends ValidComponent = 'div'>(props: AlertProps<T>): JSX.Element {
   const alertID = createUniqueId();

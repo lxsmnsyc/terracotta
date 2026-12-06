@@ -25,7 +25,7 @@ export type CommandInputProps<T extends ValidComponent = 'input'> = HeadlessProp
  *
  * Renders an `<input>` by default.
  *
- * @see {@link https://github.com/lxsmnsyc/terracotta/blob/main/docs/components/command.md}
+ * @see {@link https://terracotta-docs.pages.dev/components/command}
  */
 export function CommandInput<T extends ValidComponent = 'input'>(
   props: CommandInputProps<T>,

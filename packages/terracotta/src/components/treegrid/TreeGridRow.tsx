@@ -42,7 +42,7 @@ export type TreeGridRowProps<V, T extends ValidComponent = 'tr'> = HeadlessProps
  *
  * Renders a `<tr>` by default.
  *
- * @see {@link https://github.com/lxsmnsyc/terracotta/blob/main/docs/components/treegrid.md}
+ * @see {@link https://terracotta-docs.pages.dev/components/treegrid}
  */
 export function TreeGridRow<V, T extends ValidComponent = 'tr'>(
   props: TreeGridRowProps<V, T>,

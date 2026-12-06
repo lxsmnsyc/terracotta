@@ -13,7 +13,7 @@ export const DisclosureContext = createContext<DisclosureContextData | null>(nul
  * Reads the nearest `Disclosure`'s internal context, which holds the generated
  * ids for its button and panel. Throws when called outside a `Disclosure`.
  *
- * @see {@link https://github.com/lxsmnsyc/terracotta/blob/main/docs/components/disclosure.md}
+ * @see {@link https://terracotta-docs.pages.dev/components/disclosure}
  */
 export function useDisclosureContext(componentName: string): DisclosureContextData {
   const context = useContext(DisclosureContext);

@@ -18,7 +18,7 @@ export const AlertDialogContext = createContext<AlertDialogContextData | null>(n
  * generated ids for its title, description and panel. Throws when called
  * outside an `AlertDialog`.
  *
- * @see {@link https://github.com/lxsmnsyc/terracotta/blob/main/docs/components/alert-dialog.md}
+ * @see {@link https://terracotta-docs.pages.dev/components/alert-dialog}
  */
 export function useAlertDialogContext(componentName: string): AlertDialogContextData {
   const context = useContext(AlertDialogContext);

@@ -12,7 +12,7 @@ export type RadioGroupDescriptionProps<T extends ValidComponent = 'div'> = Headl
  *
  * Renders a `<div>` by default.
  *
- * @see {@link https://github.com/lxsmnsyc/terracotta/blob/main/docs/components/radio-group.md}
+ * @see {@link https://terracotta-docs.pages.dev/components/radio-group}
  */
 export function RadioGroupDescription<T extends ValidComponent = 'div'>(
   props: RadioGroupDescriptionProps<T>,

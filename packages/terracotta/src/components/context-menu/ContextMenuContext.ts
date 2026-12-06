@@ -15,7 +15,7 @@ export const ContextMenuContext = createContext<ContextMenuContextData | null>(n
  * generated ids for its boundary and panel. Throws when called outside a
  * `ContextMenu`.
  *
- * @see {@link https://github.com/lxsmnsyc/terracotta/blob/main/docs/components/context-menu.md}
+ * @see {@link https://terracotta-docs.pages.dev/components/context-menu}
  */
 export function useContextMenuContext(componentName: string): ContextMenuContextData {
   const context = useContext(ContextMenuContext);

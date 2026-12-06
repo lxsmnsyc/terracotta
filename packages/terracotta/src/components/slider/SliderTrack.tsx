@@ -23,7 +23,7 @@ export type SliderTrackProps<T extends ValidComponent = 'div'> = HeadlessPropsWi
  *
  * Renders a `<div>` by default.
  *
- * @see {@link https://github.com/lxsmnsyc/terracotta/blob/main/docs/components/slider.md}
+ * @see {@link https://terracotta-docs.pages.dev/components/slider}
  */
 export function SliderTrack<T extends ValidComponent = 'div'>(
   props: SliderTrackProps<T>,

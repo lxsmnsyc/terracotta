@@ -33,7 +33,7 @@ export type PopoverButtonProps<T extends ValidComponent = 'button'> = HeadlessPr
  *
  * Renders a `<button>` by default.
  *
- * @see {@link https://github.com/lxsmnsyc/terracotta/blob/main/docs/components/popover.md}
+ * @see {@link https://terracotta-docs.pages.dev/components/popover}
  */
 export function PopoverButton<T extends ValidComponent = 'button'>(
   props: PopoverButtonProps<T>,

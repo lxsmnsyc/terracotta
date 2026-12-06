@@ -46,7 +46,7 @@ export type MeterProps<T extends ValidComponent = 'div'> = HeadlessProps<T, Mete
  *
  * Renders a `<div>` by default, with `role="meter"`.
  *
- * @see {@link https://github.com/lxsmnsyc/terracotta/blob/main/docs/components/meter.md}
+ * @see {@link https://terracotta-docs.pages.dev/components/meter}
  */
 export function Meter<T extends ValidComponent = 'div'>(props: MeterProps<T>): JSX.Element {
   const labelID = createPartID();
@@ -94,7 +94,7 @@ export type MeterLabelProps<T extends ValidComponent = 'span'> = HeadlessProps<T
  *
  * Renders a `<span>` by default.
  *
- * @see {@link https://github.com/lxsmnsyc/terracotta/blob/main/docs/components/meter.md}
+ * @see {@link https://terracotta-docs.pages.dev/components/meter}
  */
 export function MeterLabel<T extends ValidComponent = 'span'>(
   props: MeterLabelProps<T>,

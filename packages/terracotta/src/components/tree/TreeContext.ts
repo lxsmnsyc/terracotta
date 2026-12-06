@@ -54,7 +54,7 @@ export const TreeItemContext = createContext<TreeItemContextData<unknown> | null
  * Reads the nearest `Tree`'s internal context. Throws when called outside a
  * `Tree`.
  *
- * @see {@link https://github.com/lxsmnsyc/terracotta/blob/main/docs/components/tree.md}
+ * @see {@link https://terracotta-docs.pages.dev/components/tree}
  */
 export function useTreeContext<V>(componentName: string): TreeContextData<V> {
   const context = useContext(TreeContext);
@@ -66,7 +66,7 @@ export function useTreeContext<V>(componentName: string): TreeContextData<V> {
  * Reads the nearest `TreeItem`'s internal context. Throws when called outside a
  * `TreeItem`.
  *
- * @see {@link https://github.com/lxsmnsyc/terracotta/blob/main/docs/components/tree.md}
+ * @see {@link https://terracotta-docs.pages.dev/components/tree}
  */
 export function useTreeItemContext<V>(componentName: string): TreeItemContextData<V> {
   const context = useContext(TreeItemContext);

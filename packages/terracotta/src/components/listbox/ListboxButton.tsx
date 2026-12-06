@@ -32,7 +32,7 @@ export type ListboxButtonProps<T extends ValidComponent = 'button'> = HeadlessPr
  *
  * Renders a `<button>` by default.
  *
- * @see {@link https://github.com/lxsmnsyc/terracotta/blob/main/docs/components/listbox.md}
+ * @see {@link https://terracotta-docs.pages.dev/components/listbox}
  */
 export function ListboxButton<T extends ValidComponent = 'button'>(
   props: ListboxButtonProps<T>,

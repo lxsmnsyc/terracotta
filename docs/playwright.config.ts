@@ -16,7 +16,7 @@ export default defineConfig({
   },
   projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
   /*
-   * `PROD=1` points the whole suite at the deployable Nitro output instead of
+   * `PROD=1` points the whole suite at the prerendered build instead of
    * the dev server. It is worth doing before a release, because the failure this
    * site has been bitten by most (a subtree that never hydrates) is loud in dev
    * and completely silent in a production build.
@@ -35,7 +35,7 @@ export default defineConfig({
          * Not `/`. The plugin's start mode only answers a document request when
          * the client asks for HTML, and Playwright's readiness probe does not,
          * so it gets a 404. `@vite/client` is served to anyone and is a
-         * reliable signal that the dev server is up. Nitro has no such rule,
+         * reliable signal that the dev server is up. `scripts/serve.ts` has no such rule,
          * which is why the production branch above can probe `/`.
          */
         url: `http://localhost:${PORT}/@vite/client`,

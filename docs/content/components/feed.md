@@ -195,7 +195,7 @@ through real ARIA attributes instead, because that is what assistive technology 
 | `Feed` | `tc-feed` | Always |
 | `FeedLabel` | `tc-feed-label` | Always |
 | `FeedContent` | `tc-feed-content` | Always |
-| `FeedContent` | `aria-busy` | `"true"` while `busy` is set on the `Feed` |
+| `FeedContent` | `aria-busy` | `"true"` while `busy` is set on the `Feed`, `"false"` otherwise |
 | `FeedArticle` | `tc-feed-article` | Always |
 | `FeedArticle` | `tc-owner` | Always. Ties the article to the feed's keyboard navigation |
 | `FeedArticle` | `aria-posinset`, `aria-setsize` | Always. One-based position, and the feed's `size` |

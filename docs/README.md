@@ -110,7 +110,7 @@ Two stylesheets get painted, and both are written purely in the tokens that
 - `src/styles/chrome.css` (and `prose.css`), the site's own furniture.
 - `src/styles/demos.css`, the **demo vocabulary**: the class names every file
   in `src/demos` uses. Demos carry no styles and no theme-specific classes, so
-  this one file dresses all forty-seven of them.
+  this one file dresses every one of them.
 
 A theme is therefore only a token block scoped to `html[data-theme="<id>"]`.
 `terracotta.css` is exactly that and nothing more. Beyond tokens it may also
@@ -154,7 +154,7 @@ can select on that model directly, and this theme does. It draws every element
 that is expanded, active, selected, checked, pressed, matched or disabled as
 you use it. Two channels keep overlapping states legible: an outline outside
 the box for what a component is *doing*, a hairline ring inside for what it
-*holds*. Neither participates in layout, so all forty-seven demos keep their
+*holds*. Neither participates in layout, so every demo keeps its
 geometry. It doubles as a live legend for the "State attributes" table on every
 component page, and because the docs chrome is built out of Terracotta too, the
 theme picker annotates itself while you use it.
@@ -238,7 +238,8 @@ The site is prerendered. `pnpm build` runs Vite, which in the Solid plugin's
 start mode writes the client assets to `dist/client` and a server bundle to
 `dist/server/server.js` with a `handleRequest(request, options)` export. Then
 [scripts/prerender.ts](scripts/prerender.ts) calls that handler once per route
-and writes each answer into `dist/client` as `<path>/index.html`:
+and writes each answer into `dist/client` as `<path>.html`, and `/` as
+`index.html`:
 
 - the landing page, `/`;
 - every page in `content/nav.json`;
@@ -250,18 +251,33 @@ file holds the whole page and no streaming scripts. The client hydrates it.
 Nothing runs on a server after the build. A demo frame reads its `?theme=` and
 `?scheme=` in the browser, so one file serves every appearance.
 
-Vercel serves `dist/client` as static files. [vercel.json](vercel.json) pins
-`framework: null`, the build command and the output directory, because Vercel
-would otherwise recognise Vite in the dependencies and run its own SPA build.
-It also serves `/assets` as `immutable` for a year, since Vite hashes those
-files.
+Cloudflare Pages serves `dist/client` as static files at
+<https://terracotta-docs.pages.dev>. Each route is written to `<route>.html`,
+and Pages serves `/about.html` at `/about`, the URL every link and canonical
+tag uses. [public/_headers](public/_headers) serves `/assets` as `immutable`
+for a year, since Vite hashes those files.
 
-Vercel deploys only from `main`, and only when something the site is built
-from changed. Before each build it runs
-[scripts/ignore-build.sh](scripts/ignore-build.sh), which skips every other
-branch, and on `main` skips unless `docs/`, `packages/terracotta`, the
-lockfile, `pnpm-workspace.yaml` or the root `package.json` changed since the
-last deployment.
+The Pages project builds from the repository through the Git integration, with
+these settings in the dashboard:
+
+| Setting | Value |
+| --- | --- |
+| Root directory | none, the repository root |
+| Build command | `pnpm --filter terracotta build && pnpm --filter @terracotta/docs build` |
+| Build output directory | `docs/dist/client` |
+| `PNPM_VERSION` variable | the version in the root `package.json` `packageManager` field |
+| Production branch | `main` |
+| Preview branch control | None |
+| Build watch paths, include | `docs/*`, `packages/terracotta/*`, `pnpm-lock.yaml`, `pnpm-workspace.yaml`, `package.json` |
+
+The build image picks pnpm from `PNPM_VERSION` only, so update that variable
+when `packageManager` changes. Its default Node version meets the site's
+`engines` field.
+
+The old Vercel project stays. [vercel.json](vercel.json) redirects every path
+to the same path on Pages, so old links keep working.
+[scripts/ignore-build.sh](scripts/ignore-build.sh) still limits its deployments
+to `main` when the site changed.
 
 One setting in the root [pnpm-workspace.yaml](../pnpm-workspace.yaml) exists
 for that build. pnpm 11 refuses to install any package published in the last
@@ -277,17 +293,17 @@ pnpm build              # vite build && node scripts/prerender.ts -> dist/client
 pnpm preview            # node scripts/serve.ts, serves dist/client, PORT respected
 ```
 
-[scripts/serve.ts](scripts/serve.ts) serves the build the way Vercel does: a
-file, or a directory's `index.html`, and `404.html` with a 404 for anything
-else.
+[scripts/serve.ts](scripts/serve.ts) serves the build the way Pages does: a
+file, the same path with `.html`, or a directory's `index.html`, and `404.html`
+with a 404 for anything else.
 
 ## Link previews
 
 Every page carries Open Graph tags, a `summary_large_image` Twitter card and a
 canonical link, built in [src/lib/meta.ts](src/lib/meta.ts) from its own title
-and description. URLs are absolute, on the production domain Vercel sets at
-build time, `SITE_URL` when given, and `https://terracotta-docs.vercel.app`
-otherwise. Demo frames and the "not found" page are `noindex` instead.
+and description. URLs are absolute, on `SITE_URL` when given, and
+`https://terracotta-docs.pages.dev` otherwise. Demo frames and the "not found"
+page are `noindex` instead.
 
 Every page shares one image, `public/og.png`, 1200 by 630. `pnpm og` renders it
 from [scripts/og.html](scripts/og.html) with the Chromium the test suite

@@ -27,7 +27,7 @@ export const CommandContext = createContext<CommandContextData | null>(null);
  * ids and the focus navigator shared by its options. Throws when called
  * outside a `Command`.
  *
- * @see {@link https://github.com/lxsmnsyc/terracotta/blob/main/docs/components/command.md}
+ * @see {@link https://terracotta-docs.pages.dev/components/command}
  */
 export function useCommandContext(componentName: string): CommandContextData {
   const context = useContext(CommandContext);

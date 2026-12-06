@@ -293,7 +293,7 @@ function getProps<V, T extends ValidComponent = 'div'>(
  *
  * Renders a `<div>` by default.
  *
- * @see {@link https://github.com/lxsmnsyc/terracotta/blob/main/docs/components/listbox.md}
+ * @see {@link https://terracotta-docs.pages.dev/components/listbox}
  */
 export function Listbox<V, T extends ValidComponent = 'div'>(
   props: ListboxProps<V, T>,

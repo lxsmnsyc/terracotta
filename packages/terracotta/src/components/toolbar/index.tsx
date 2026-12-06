@@ -22,7 +22,7 @@ export type ToolbarProps<T extends ValidComponent = 'div'> = HeadlessPropsWithRe
  *
  * Renders a `<div>` by default.
  *
- * @see {@link https://github.com/lxsmnsyc/terracotta/blob/main/docs/components/toolbar.md}
+ * @see {@link https://terracotta-docs.pages.dev/components/toolbar}
  */
 export function Toolbar<T extends ValidComponent = 'div'>(props: ToolbarProps<T>): JSX.Element {
   const [internalRef, setInternalRef] = createForwardRef(props);

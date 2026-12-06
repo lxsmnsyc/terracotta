@@ -47,29 +47,31 @@ Style it by selecting on state:
 
 ## Documentation
 
-- [Getting started](https://github.com/lxsmnsyc/terracotta/blob/main/docs/content/guides/getting-started.md)
-- Guides: [rendering](https://github.com/lxsmnsyc/terracotta/blob/main/docs/content/guides/rendering.md),
-  [state](https://github.com/lxsmnsyc/terracotta/blob/main/docs/content/guides/state.md),
-  [styling](https://github.com/lxsmnsyc/terracotta/blob/main/docs/content/guides/styling.md),
-  [keyboard and focus](https://github.com/lxsmnsyc/terracotta/blob/main/docs/content/guides/keyboard-and-focus.md),
-  [server-side rendering](https://github.com/lxsmnsyc/terracotta/blob/main/docs/content/guides/ssr.md)
-- [State primitives](https://github.com/lxsmnsyc/terracotta/blob/main/docs/content/states.md)
+The documentation lives at [terracotta-docs.pages.dev](https://terracotta-docs.pages.dev), with a live demo of every component.
+
+- [Getting started](https://terracotta-docs.pages.dev/guides/getting-started)
+- Guides: [rendering](https://terracotta-docs.pages.dev/guides/rendering),
+  [state](https://terracotta-docs.pages.dev/guides/state),
+  [styling](https://terracotta-docs.pages.dev/guides/styling),
+  [keyboard and focus](https://terracotta-docs.pages.dev/guides/keyboard-and-focus),
+  [server-side rendering](https://terracotta-docs.pages.dev/guides/ssr)
+- [State primitives](https://terracotta-docs.pages.dev/states)
 
 ### Components
 
 | | | |
 | --- | --- | --- |
-| [Accordion](https://github.com/lxsmnsyc/terracotta/blob/main/docs/content/components/accordion.md) | [Dialog](https://github.com/lxsmnsyc/terracotta/blob/main/docs/content/components/dialog.md) | [Spinbutton](https://github.com/lxsmnsyc/terracotta/blob/main/docs/content/components/spinbutton.md) |
-| [Alert](https://github.com/lxsmnsyc/terracotta/blob/main/docs/content/components/alert.md) | [Disclosure](https://github.com/lxsmnsyc/terracotta/blob/main/docs/content/components/disclosure.md) | [Splitter](https://github.com/lxsmnsyc/terracotta/blob/main/docs/content/components/splitter.md) |
-| [AlertDialog](https://github.com/lxsmnsyc/terracotta/blob/main/docs/content/components/alert-dialog.md) | [Feed](https://github.com/lxsmnsyc/terracotta/blob/main/docs/content/components/feed.md) | [Switch](https://github.com/lxsmnsyc/terracotta/blob/main/docs/content/components/switch.md) |
-| [Breadcrumb](https://github.com/lxsmnsyc/terracotta/blob/main/docs/content/components/breadcrumb.md) | [Grid](https://github.com/lxsmnsyc/terracotta/blob/main/docs/content/components/grid.md) | [Tabs](https://github.com/lxsmnsyc/terracotta/blob/main/docs/content/components/tabs.md) |
-| [Button](https://github.com/lxsmnsyc/terracotta/blob/main/docs/content/components/button.md) | [Listbox](https://github.com/lxsmnsyc/terracotta/blob/main/docs/content/components/listbox.md) | [Toast](https://github.com/lxsmnsyc/terracotta/blob/main/docs/content/components/toast.md) |
-| [Checkbox](https://github.com/lxsmnsyc/terracotta/blob/main/docs/content/components/checkbox.md) | [Menu](https://github.com/lxsmnsyc/terracotta/blob/main/docs/content/components/menu.md) | [Toggle](https://github.com/lxsmnsyc/terracotta/blob/main/docs/content/components/toggle.md) |
-| [ColorScheme](https://github.com/lxsmnsyc/terracotta/blob/main/docs/content/components/color-scheme.md) | [Meter](https://github.com/lxsmnsyc/terracotta/blob/main/docs/content/components/meter.md) | [Toolbar](https://github.com/lxsmnsyc/terracotta/blob/main/docs/content/components/toolbar.md) |
-| [Combobox](https://github.com/lxsmnsyc/terracotta/blob/main/docs/content/components/combobox.md) | [Popover](https://github.com/lxsmnsyc/terracotta/blob/main/docs/content/components/popover.md) | [Tooltip](https://github.com/lxsmnsyc/terracotta/blob/main/docs/content/components/tooltip.md) |
-| [Command](https://github.com/lxsmnsyc/terracotta/blob/main/docs/content/components/command.md) | [RadioGroup](https://github.com/lxsmnsyc/terracotta/blob/main/docs/content/components/radio-group.md) | [Transition](https://github.com/lxsmnsyc/terracotta/blob/main/docs/content/components/transition.md) |
-| [CommandBar](https://github.com/lxsmnsyc/terracotta/blob/main/docs/content/components/command-bar.md) | [Select](https://github.com/lxsmnsyc/terracotta/blob/main/docs/content/components/select.md) | [Tree](https://github.com/lxsmnsyc/terracotta/blob/main/docs/content/components/tree.md) |
-| [ContextMenu](https://github.com/lxsmnsyc/terracotta/blob/main/docs/content/components/context-menu.md) | [Slider](https://github.com/lxsmnsyc/terracotta/blob/main/docs/content/components/slider.md) | [TreeGrid](https://github.com/lxsmnsyc/terracotta/blob/main/docs/content/components/treegrid.md) |
+| [Accordion](https://terracotta-docs.pages.dev/components/accordion) | [Dialog](https://terracotta-docs.pages.dev/components/dialog) | [Spinbutton](https://terracotta-docs.pages.dev/components/spinbutton) |
+| [Alert](https://terracotta-docs.pages.dev/components/alert) | [Disclosure](https://terracotta-docs.pages.dev/components/disclosure) | [Splitter](https://terracotta-docs.pages.dev/components/splitter) |
+| [AlertDialog](https://terracotta-docs.pages.dev/components/alert-dialog) | [Feed](https://terracotta-docs.pages.dev/components/feed) | [Switch](https://terracotta-docs.pages.dev/components/switch) |
+| [Breadcrumb](https://terracotta-docs.pages.dev/components/breadcrumb) | [Grid](https://terracotta-docs.pages.dev/components/grid) | [Tabs](https://terracotta-docs.pages.dev/components/tabs) |
+| [Button](https://terracotta-docs.pages.dev/components/button) | [Listbox](https://terracotta-docs.pages.dev/components/listbox) | [Toast](https://terracotta-docs.pages.dev/components/toast) |
+| [Checkbox](https://terracotta-docs.pages.dev/components/checkbox) | [Menu](https://terracotta-docs.pages.dev/components/menu) | [Toggle](https://terracotta-docs.pages.dev/components/toggle) |
+| [ColorScheme](https://terracotta-docs.pages.dev/components/color-scheme) | [Meter](https://terracotta-docs.pages.dev/components/meter) | [Toolbar](https://terracotta-docs.pages.dev/components/toolbar) |
+| [Combobox](https://terracotta-docs.pages.dev/components/combobox) | [Popover](https://terracotta-docs.pages.dev/components/popover) | [Tooltip](https://terracotta-docs.pages.dev/components/tooltip) |
+| [Command](https://terracotta-docs.pages.dev/components/command) | [RadioGroup](https://terracotta-docs.pages.dev/components/radio-group) | [Transition](https://terracotta-docs.pages.dev/components/transition) |
+| [CommandBar](https://terracotta-docs.pages.dev/components/command-bar) | [Select](https://terracotta-docs.pages.dev/components/select) | [Tree](https://terracotta-docs.pages.dev/components/tree) |
+| [ContextMenu](https://terracotta-docs.pages.dev/components/context-menu) | [Slider](https://terracotta-docs.pages.dev/components/slider) | [TreeGrid](https://terracotta-docs.pages.dev/components/treegrid) |
 
 ## Claude Code plugin
 

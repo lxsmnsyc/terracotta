@@ -48,7 +48,7 @@ export type TreeItemProps<V, T extends ValidComponent = 'li'> = HeadlessPropsWit
  *
  * Renders an `<li>` by default.
  *
- * @see {@link https://github.com/lxsmnsyc/terracotta/blob/main/docs/components/tree.md}
+ * @see {@link https://terracotta-docs.pages.dev/components/tree}
  */
 export function TreeItem<V, T extends ValidComponent = 'li'>(
   props: TreeItemProps<V, T>,

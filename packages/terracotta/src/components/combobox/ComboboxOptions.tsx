@@ -42,7 +42,7 @@ export type ComboboxOptionsProps<V, T extends ValidComponent = 'ul'> = HeadlessP
  *
  * Renders a `<ul>` by default.
  *
- * @see {@link https://github.com/lxsmnsyc/terracotta/blob/main/docs/components/combobox.md}
+ * @see {@link https://terracotta-docs.pages.dev/components/combobox}
  */
 export function ComboboxOptions<V, T extends ValidComponent = 'ul'>(
   props: ComboboxOptionsProps<V, T>,

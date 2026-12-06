@@ -25,7 +25,7 @@ export type DialogOverlayProps<T extends ValidComponent = 'div'> = HeadlessProps
  *
  * Renders a `<div>` by default.
  *
- * @see {@link https://github.com/lxsmnsyc/terracotta/blob/main/docs/components/dialog.md}
+ * @see {@link https://terracotta-docs.pages.dev/components/dialog}
  */
 export function DialogOverlay<T extends ValidComponent = 'div'>(
   props: DialogOverlayProps<T>,

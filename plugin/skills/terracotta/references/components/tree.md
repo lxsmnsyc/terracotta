@@ -102,6 +102,7 @@ Give the tree an `aria-label`, or point `aria-labelledby` at a visible heading.
 | Element | Attribute | Present when |
 | --- | --- | --- |
 | `Tree` | `tc-tree` | Always |
+| `Tree` | `tc-disabled` | The tree is disabled |
 | `TreeItem` | `tc-tree-item`, `tc-owner` | Always |
 | `TreeItem` | `tc-level` | Always, set to the item's depth from 1 |
 | `TreeItem` | `tc-selected` | The item is selected |

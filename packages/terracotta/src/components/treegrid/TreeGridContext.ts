@@ -27,7 +27,7 @@ export function useTreeGridContext<V>(componentName: string): TreeGridContextDat
  * Reads the nearest treegrid's expansion state. Throws when called outside a
  * `TreeGrid`.
  *
- * @see {@link https://github.com/lxsmnsyc/terracotta/blob/main/docs/components/treegrid.md}
+ * @see {@link https://terracotta-docs.pages.dev/components/treegrid}
  */
 export function useTreeGridState<V>(): TreeGridStateProperties<V> {
   const context = useContext(TreeGridContext);
@@ -42,7 +42,7 @@ export interface TreeGridStateRenderProps<V> {
 /**
  * Passes the nearest treegrid's expansion state to a render prop.
  *
- * @see {@link https://github.com/lxsmnsyc/terracotta/blob/main/docs/components/treegrid.md}
+ * @see {@link https://terracotta-docs.pages.dev/components/treegrid}
  */
 export function TreeGridStateChild<V>(props: TreeGridStateRenderProps<V>): JSX.Element {
   const state = useTreeGridState<V>();

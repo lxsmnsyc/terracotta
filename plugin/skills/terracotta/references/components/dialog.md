@@ -178,8 +178,8 @@ stay usable so they can still announce.
 Terracotta does not touch the document's scroll. Do it in an effect:
 
 ```tsx
-createEffect(() => {
-  document.body.style.overflow = open() ? 'hidden' : '';
+createEffect(open, (isOpen) => {
+  document.body.style.overflow = isOpen ? 'hidden' : '';
   onCleanup(() => { document.body.style.overflow = ''; });
 });
 ```

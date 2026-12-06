@@ -22,7 +22,7 @@ export type TabListProps<V, T extends ValidComponent = 'div'> = HeadlessPropsWit
  *
  * Renders a `<div>` by default.
  *
- * @see {@link https://github.com/lxsmnsyc/terracotta/blob/main/docs/components/tabs.md}
+ * @see {@link https://terracotta-docs.pages.dev/components/tabs}
  */
 export function TabList<V, T extends ValidComponent = 'div'>(
   props: TabListProps<V, T>,

@@ -553,7 +553,6 @@ const KEYS: { key: string; label: string; wide?: boolean }[] = [
   { key: 'Home', label: 'Home', wide: true },
   { key: 'End', label: 'End', wide: true },
   { key: 'Enter', label: 'Enter', wide: true },
-  { key: '*', label: '*' },
   { key: 'type', label: 'a–z', wide: true },
 ];
 

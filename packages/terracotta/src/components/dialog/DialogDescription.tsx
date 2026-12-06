@@ -18,7 +18,7 @@ export type DialogDescriptionProps<T extends ValidComponent = 'p'> = HeadlessPro
  *
  * Renders a `<p>` by default.
  *
- * @see {@link https://github.com/lxsmnsyc/terracotta/blob/main/docs/components/dialog.md}
+ * @see {@link https://terracotta-docs.pages.dev/components/dialog}
  */
 export function DialogDescription<T extends ValidComponent = 'p'>(
   props: DialogDescriptionProps<T>,

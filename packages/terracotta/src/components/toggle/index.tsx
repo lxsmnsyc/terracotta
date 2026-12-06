@@ -57,7 +57,7 @@ function isToggleUncontrolled<T extends ValidComponent = 'button'>(
  *
  * Renders a `<button>` by default.
  *
- * @see {@link https://github.com/lxsmnsyc/terracotta/blob/main/docs/components/toggle.md}
+ * @see {@link https://terracotta-docs.pages.dev/components/toggle}
  */
 export function Toggle<T extends ValidComponent = 'button'>(props: ToggleProps<T>): JSX.Element {
   const [ref, setRef] = createForwardRef(props);

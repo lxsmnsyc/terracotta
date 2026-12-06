@@ -57,7 +57,7 @@ function isTabGroupUncontrolled<V, T extends ValidComponent = 'div'>(
  *
  * Renders a `<div>` by default.
  *
- * @see {@link https://github.com/lxsmnsyc/terracotta/blob/main/docs/components/tabs.md}
+ * @see {@link https://terracotta-docs.pages.dev/components/tabs}
  */
 export function TabGroup<V, T extends ValidComponent = 'div'>(
   props: TabGroupProps<V, T>,

@@ -62,7 +62,7 @@ const SPLITTER_OPTIONS = ['min', 'max', 'step', 'horizontal', 'disabled', 'onCha
  *
  * Renders a `<div>` by default.
  *
- * @see {@link https://github.com/lxsmnsyc/terracotta/blob/main/docs/components/splitter.md}
+ * @see {@link https://terracotta-docs.pages.dev/components/splitter}
  */
 export function Splitter<T extends ValidComponent = 'div'>(props: SplitterProps<T>): JSX.Element {
   const pane = createPartID();

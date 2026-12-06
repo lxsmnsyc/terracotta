@@ -61,7 +61,7 @@ export const SliderContext = createContext<SliderContextData | null>(null);
  * Reads the nearest `Slider`'s internal context. Throws when called outside a
  * `Slider`.
  *
- * @see {@link https://github.com/lxsmnsyc/terracotta/blob/main/docs/components/slider.md}
+ * @see {@link https://terracotta-docs.pages.dev/components/slider}
  */
 export function useSliderContext(componentName: string): SliderContextData {
   const context = useContext(SliderContext);
@@ -72,7 +72,7 @@ export function useSliderContext(componentName: string): SliderContextData {
 /**
  * Reads the nearest slider's state. Throws when called outside a `Slider`.
  *
- * @see {@link https://github.com/lxsmnsyc/terracotta/blob/main/docs/components/slider.md}
+ * @see {@link https://terracotta-docs.pages.dev/components/slider}
  */
 export function useSliderState(): SliderStateProperties {
   return useSliderContext('useSliderState').state;
@@ -85,7 +85,7 @@ export interface SliderStateRenderProps {
 /**
  * Passes the nearest slider's state to a render prop.
  *
- * @see {@link https://github.com/lxsmnsyc/terracotta/blob/main/docs/components/slider.md}
+ * @see {@link https://terracotta-docs.pages.dev/components/slider}
  */
 export function SliderStateChild(props: SliderStateRenderProps): JSX.Element {
   const state = useSliderState();

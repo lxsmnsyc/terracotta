@@ -277,7 +277,8 @@ default.
 | *…rest* | props of `as` | none | Forwarded to the rendered element. |
 
 Rendered attributes include `role="tab"`, `aria-selected`, `aria-controls`, a
-derived `id`, and `tabindex`, which is `0` while selected and `-1` otherwise.
+derived `id`, and `tabindex`, which is `0` on the selected tab when it is enabled, or on the first enabled
+tab when no enabled tab is selected, and `-1` otherwise.
 
 ### `<TabPanel>`
 
