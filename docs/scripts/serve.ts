@@ -31,7 +31,7 @@ const TYPES: Record<string, string> = {
 function resolve(pathname: string): string | undefined {
   const target = path.normalize(path.join(CLIENT, decodeURIComponent(pathname)));
   // Never step outside the build.
-  if (!target.startsWith(CLIENT)) {
+  if (target !== CLIENT && !target.startsWith(CLIENT + path.sep)) {
     return undefined;
   }
   for (const candidate of [target, `${target}.html`, path.join(target, 'index.html')]) {

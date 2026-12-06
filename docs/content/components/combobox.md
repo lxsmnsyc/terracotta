@@ -283,7 +283,8 @@ whenever the query is non-empty, which makes "clear" affordances easy.
 /* Popup state on the input */
 [tc-combobox-input][tc-expanded] { border-end-start-radius: 0; border-end-end-radius: 0; }
 
-/* Show a clear button only while there is a query */
+/* Show a clear button only while there is a query.
+   The button must be a later sibling of the input. */
 [tc-combobox-input]:not([tc-has-query]) ~ .combobox-clear { display: none; }
 
 /* With unmount={false} on the options */
