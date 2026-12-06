@@ -6,10 +6,16 @@
   "outputDirectory": "dist/client",
   "ignoreCommand": "bash scripts/ignore-build.sh",
   "trailingSlash": false,
-  "headers": [
+  "redirects": [
     {
-      "source": "/assets/(.*)",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+      "source": "/",
+      "destination": "https://terracotta-docs.pages.dev/",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "destination": "https://terracotta-docs.pages.dev/:path*",
+      "permanent": true
     }
   ]
 }

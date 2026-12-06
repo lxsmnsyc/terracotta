@@ -1,8 +1,9 @@
 /**
- * Serves the prerendered site in `dist/client` the way Vercel does, for
- * `pnpm preview` and `pnpm test:prod`. A path is a file, or a directory with
- * an `index.html`. Anything else gets `404.html` with a 404 status. The query
- * string is ignored, since the pages read it in the browser.
+ * Serves the prerendered site in `dist/client` the way Cloudflare Pages does,
+ * for `pnpm preview` and `pnpm test:prod`. A path is a file, the same path
+ * with `.html`, or a directory with an `index.html`. Anything else gets
+ * `404.html` with a 404 status. The query string is ignored, since the pages
+ * read it in the browser.
  *
  * Usage: `node scripts/serve.ts` after `pnpm build`. `PORT` sets the port,
  * 4173 by default.
@@ -33,7 +34,7 @@ function resolve(pathname: string): string | undefined {
   if (!target.startsWith(CLIENT)) {
     return undefined;
   }
-  for (const candidate of [target, path.join(target, 'index.html')]) {
+  for (const candidate of [target, `${target}.html`, path.join(target, 'index.html')]) {
     if (existsSync(candidate) && statSync(candidate).isFile()) {
       return candidate;
     }
