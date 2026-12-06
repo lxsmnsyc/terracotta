@@ -262,9 +262,9 @@ these settings in the dashboard:
 
 | Setting | Value |
 | --- | --- |
-| Root directory | `docs` |
-| Build command | `pnpm --filter terracotta build && pnpm build` |
-| Build output directory | `dist/client` |
+| Root directory | none, the repository root |
+| Build command | `pnpm --filter terracotta build && pnpm --filter @terracotta/docs build` |
+| Build output directory | `docs/dist/client` |
 | `PNPM_VERSION` variable | the version in the root `package.json` `packageManager` field |
 | Production branch | `main` |
 | Preview branch control | None |
