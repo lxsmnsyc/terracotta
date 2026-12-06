@@ -43,7 +43,7 @@ export type ListboxOptionProps<V, T extends ValidComponent = 'li'> = HeadlessPro
  *
  * Renders an `<li>` by default.
  *
- * @see {@link https://github.com/lxsmnsyc/terracotta/blob/main/docs/components/listbox.md}
+ * @see {@link https://terracotta-docs.pages.dev/components/listbox}
  */
 export function ListboxOption<V, T extends ValidComponent = 'li'>(
   props: ListboxOptionProps<V, T>,

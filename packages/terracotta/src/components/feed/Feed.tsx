@@ -22,7 +22,7 @@ export type FeedProps<T extends ValidComponent = 'div'> = HeadlessPropsWithRef<T
  *
  * Renders a `<div>` by default.
  *
- * @see {@link https://github.com/lxsmnsyc/terracotta/blob/main/docs/components/feed.md}
+ * @see {@link https://terracotta-docs.pages.dev/components/feed}
  */
 export function Feed<T extends ValidComponent = 'div'>(props: FeedProps<T>): JSX.Element {
   const ownerID = createUniqueId();

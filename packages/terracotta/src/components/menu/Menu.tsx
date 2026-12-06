@@ -145,7 +145,7 @@ export type MenuProps<T extends ValidComponent = 'div'> = HeadlessPropsWithRef<T
  *
  * Renders a `<div>` by default.
  *
- * @see {@link https://github.com/lxsmnsyc/terracotta/blob/main/docs/components/menu.md}
+ * @see {@link https://terracotta-docs.pages.dev/components/menu}
  */
 export function Menu<T extends ValidComponent = 'div'>(props: MenuProps<T>): JSX.Element {
   const controller = createMenuItemFocusNavigator();

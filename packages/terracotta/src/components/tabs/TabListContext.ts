@@ -25,7 +25,7 @@ export const TabListContext = createContext<TabListContextData | null>(null);
  * Reads the nearest `TabList`'s internal context, which holds the focus
  * navigator shared by its tabs. Throws when called outside a `TabList`.
  *
- * @see {@link https://github.com/lxsmnsyc/terracotta/blob/main/docs/components/tabs.md}
+ * @see {@link https://terracotta-docs.pages.dev/components/tabs}
  */
 export function useTabListContext(componentName: string): TabListContextData {
   const context = useContext(TabListContext);

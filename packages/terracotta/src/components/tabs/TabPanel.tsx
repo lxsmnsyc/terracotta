@@ -26,7 +26,7 @@ export type TabPanelProps<V, T extends ValidComponent = 'div'> = HeadlessProps<
  *
  * Renders a `<div>` by default.
  *
- * @see {@link https://github.com/lxsmnsyc/terracotta/blob/main/docs/components/tabs.md}
+ * @see {@link https://terracotta-docs.pages.dev/components/tabs}
  */
 export function TabPanel<V, T extends ValidComponent = 'div'>(
   props: TabPanelProps<V, T>,

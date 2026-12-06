@@ -15,7 +15,7 @@ export type SliderLabelProps<T extends ValidComponent = 'label'> = HeadlessProps
  *
  * Renders a `<label>` by default.
  *
- * @see {@link https://github.com/lxsmnsyc/terracotta/blob/main/docs/components/slider.md}
+ * @see {@link https://terracotta-docs.pages.dev/components/slider}
  */
 export function SliderLabel<T extends ValidComponent = 'label'>(
   props: SliderLabelProps<T>,

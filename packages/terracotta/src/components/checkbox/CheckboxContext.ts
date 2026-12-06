@@ -18,7 +18,7 @@ export const CheckboxContext = createContext<CheckboxContextData | null>(null);
  * ids for its label, description and indicator. Throws when called outside a
  * `Checkbox`.
  *
- * @see {@link https://github.com/lxsmnsyc/terracotta/blob/main/docs/components/checkbox.md}
+ * @see {@link https://terracotta-docs.pages.dev/components/checkbox}
  */
 export function useCheckboxContext(componentName: string): CheckboxContextData {
   const context = useContext(CheckboxContext);

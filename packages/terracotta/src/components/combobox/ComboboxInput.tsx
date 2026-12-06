@@ -28,7 +28,7 @@ export type ComboboxInputProps<T extends ValidComponent = 'input'> = HeadlessPro
  *
  * Renders an `<input>` by default.
  *
- * @see {@link https://github.com/lxsmnsyc/terracotta/blob/main/docs/components/combobox.md}
+ * @see {@link https://terracotta-docs.pages.dev/components/combobox}
  */
 export function ComboboxInput<T extends ValidComponent = 'input'>(
   props: ComboboxInputProps<T>,

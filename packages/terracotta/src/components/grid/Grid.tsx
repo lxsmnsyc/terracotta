@@ -37,7 +37,7 @@ export type GridProps<T extends ValidComponent = 'table'> = HeadlessPropsWithRef
  *
  * Renders a `<table>` by default, with `role="grid"`.
  *
- * @see {@link https://github.com/lxsmnsyc/terracotta/blob/main/docs/components/grid.md}
+ * @see {@link https://terracotta-docs.pages.dev/components/grid}
  */
 export function Grid<T extends ValidComponent = 'table'>(props: GridProps<T>): JSX.Element {
   const [ref, setRef] = createForwardRef(props);

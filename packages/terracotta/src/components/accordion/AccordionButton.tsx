@@ -37,7 +37,7 @@ export type AccordionButtonProps<T extends ValidComponent = 'button'> = Headless
  *
  * Renders a `<button>` by default.
  *
- * @see {@link https://github.com/lxsmnsyc/terracotta/blob/main/docs/components/accordion.md}
+ * @see {@link https://terracotta-docs.pages.dev/components/accordion}
  */
 export function AccordionButton<T extends ValidComponent = 'button'>(
   props: AccordionButtonProps<T>,

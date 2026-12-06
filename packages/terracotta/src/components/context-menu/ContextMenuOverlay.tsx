@@ -22,7 +22,7 @@ export type ContextMenuOverlayProps<T extends ValidComponent = 'div'> = Headless
  *
  * Renders a `<div>` by default.
  *
- * @see {@link https://github.com/lxsmnsyc/terracotta/blob/main/docs/components/context-menu.md}
+ * @see {@link https://terracotta-docs.pages.dev/components/context-menu}
  */
 export function ContextMenuOverlay<T extends ValidComponent = 'div'>(
   props: ContextMenuOverlayProps<T>,

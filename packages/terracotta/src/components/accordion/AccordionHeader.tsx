@@ -26,7 +26,7 @@ export type AccordionHeaderProps<T extends ValidComponent = 'h3'> = HeadlessProp
  *
  * Renders an `<h3>` by default.
  *
- * @see {@link https://github.com/lxsmnsyc/terracotta/blob/main/docs/components/accordion.md}
+ * @see {@link https://terracotta-docs.pages.dev/components/accordion}
  */
 export function AccordionHeader<T extends ValidComponent = 'h3'>(
   props: AccordionHeaderProps<T>,

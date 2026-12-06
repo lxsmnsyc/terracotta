@@ -97,7 +97,7 @@ function isCommandUncontrolled<V, T extends ValidComponent = 'div'>(
  *
  * Renders a `<div>` by default.
  *
- * @see {@link https://github.com/lxsmnsyc/terracotta/blob/main/docs/components/command.md}
+ * @see {@link https://terracotta-docs.pages.dev/components/command}
  */
 export function Command<V, T extends ValidComponent = 'div'>(
   props: CommandProps<V, T>,

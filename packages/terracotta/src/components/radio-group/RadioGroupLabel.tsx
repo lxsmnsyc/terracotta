@@ -12,7 +12,7 @@ export type RadioGroupLabelProps<T extends ValidComponent = 'label'> = HeadlessP
  *
  * Renders a `<label>` by default.
  *
- * @see {@link https://github.com/lxsmnsyc/terracotta/blob/main/docs/components/radio-group.md}
+ * @see {@link https://terracotta-docs.pages.dev/components/radio-group}
  */
 export function RadioGroupLabel<T extends ValidComponent = 'label'>(
   props: RadioGroupLabelProps<T>,

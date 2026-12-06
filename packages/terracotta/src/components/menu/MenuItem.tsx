@@ -21,7 +21,7 @@ export type MenuItemProps<T extends ValidComponent = 'li'> = HeadlessPropsWithRe
  *
  * Renders an `<li>` by default.
  *
- * @see {@link https://github.com/lxsmnsyc/terracotta/blob/main/docs/components/menu.md}
+ * @see {@link https://terracotta-docs.pages.dev/components/menu}
  */
 export function MenuItem<T extends ValidComponent = 'li'>(props: MenuItemProps<T>): JSX.Element {
   const context = useMenuContext('MenuItem');

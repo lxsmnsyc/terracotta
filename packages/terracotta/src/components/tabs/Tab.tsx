@@ -39,7 +39,7 @@ export type TabProps<V, T extends ValidComponent = 'div'> = HeadlessPropsWithRef
  *
  * Renders a `<div>` by default.
  *
- * @see {@link https://github.com/lxsmnsyc/terracotta/blob/main/docs/components/tabs.md}
+ * @see {@link https://terracotta-docs.pages.dev/components/tabs}
  */
 export function Tab<V, T extends ValidComponent = 'div'>(props: TabProps<V, T>): JSX.Element {
   const rootContext = useTabGroupContext('Tab');

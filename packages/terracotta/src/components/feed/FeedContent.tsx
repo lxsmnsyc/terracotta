@@ -37,7 +37,7 @@ export type FeedContentProps<T extends ValidComponent = 'div'> = HeadlessPropsWi
  *
  * Renders a `<div>` by default.
  *
- * @see {@link https://github.com/lxsmnsyc/terracotta/blob/main/docs/components/feed.md}
+ * @see {@link https://terracotta-docs.pages.dev/components/feed}
  */
 export function FeedContent<T extends ValidComponent = 'div'>(
   props: FeedContentProps<T>,

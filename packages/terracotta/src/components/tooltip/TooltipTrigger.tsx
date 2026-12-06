@@ -22,7 +22,7 @@ export type TooltipTriggerProps<T extends ValidComponent = 'button'> = HeadlessP
  *
  * Renders a `<button>` by default.
  *
- * @see {@link https://github.com/lxsmnsyc/terracotta/blob/main/docs/components/tooltip.md}
+ * @see {@link https://terracotta-docs.pages.dev/components/tooltip}
  */
 export function TooltipTrigger<T extends ValidComponent = 'button'>(
   props: TooltipTriggerProps<T>,

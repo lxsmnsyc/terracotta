@@ -9,7 +9,7 @@ export const ListboxOptionsContext = createContext<FocusNavigator | null>(null);
  * navigator shared by its options. Throws when called outside a
  * `ListboxOptions`.
  *
- * @see {@link https://github.com/lxsmnsyc/terracotta/blob/main/docs/components/listbox.md}
+ * @see {@link https://terracotta-docs.pages.dev/components/listbox}
  */
 export function useListboxOptionsContext(componentName: string): FocusNavigator {
   const context = useContext(ListboxOptionsContext);

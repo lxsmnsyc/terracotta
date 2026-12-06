@@ -11,7 +11,7 @@ export type FeedArticleLabelProps<T extends ValidComponent = 'span'> = HeadlessP
  *
  * Renders a `<span>` by default.
  *
- * @see {@link https://github.com/lxsmnsyc/terracotta/blob/main/docs/components/feed.md}
+ * @see {@link https://terracotta-docs.pages.dev/components/feed}
  */
 export function FeedArticleLabel<T extends ValidComponent = 'span'>(
   props: FeedArticleLabelProps<T>,

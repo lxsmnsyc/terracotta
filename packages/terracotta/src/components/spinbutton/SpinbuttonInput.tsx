@@ -17,7 +17,7 @@ export type SpinbuttonInputProps<T extends ValidComponent = 'input'> = HeadlessP
  *
  * Renders an `<input>` by default.
  *
- * @see {@link https://github.com/lxsmnsyc/terracotta/blob/main/docs/components/spinbutton.md}
+ * @see {@link https://terracotta-docs.pages.dev/components/spinbutton}
  */
 export function SpinbuttonInput<T extends ValidComponent = 'input'>(
   props: SpinbuttonInputProps<T>,

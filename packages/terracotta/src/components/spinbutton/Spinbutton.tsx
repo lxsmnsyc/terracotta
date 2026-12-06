@@ -92,7 +92,7 @@ function defaultParse(text: string): number {
  *
  * Renders a `<div>` by default.
  *
- * @see {@link https://github.com/lxsmnsyc/terracotta/blob/main/docs/components/spinbutton.md}
+ * @see {@link https://terracotta-docs.pages.dev/components/spinbutton}
  */
 export function Spinbutton<T extends ValidComponent = 'div'>(
   props: SpinbuttonProps<T>,

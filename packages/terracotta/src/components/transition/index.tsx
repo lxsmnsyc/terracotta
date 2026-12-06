@@ -66,7 +66,7 @@ function ignoreTransitionError(): void {
  *
  * Renders a `<div>` by default.
  *
- * @see {@link https://github.com/lxsmnsyc/terracotta/blob/main/docs/components/transition.md}
+ * @see {@link https://terracotta-docs.pages.dev/components/transition}
  */
 export function TransitionChild<T extends ValidComponent = 'div'>(
   props: TransitionChildProps<T>,
@@ -253,7 +253,7 @@ export type TransitionProps<T extends ValidComponent = 'div'> = Prettify<
  *
  * Renders a `<div>` by default.
  *
- * @see {@link https://github.com/lxsmnsyc/terracotta/blob/main/docs/components/transition.md}
+ * @see {@link https://terracotta-docs.pages.dev/components/transition}
  */
 export function Transition<T extends ValidComponent = 'div'>(
   props: TransitionProps<T>,

@@ -60,7 +60,7 @@ function isSwitchUncontrolled<T extends ValidComponent = 'button'>(
  *
  * Renders a `<button>` by default.
  *
- * @see {@link https://github.com/lxsmnsyc/terracotta/blob/main/docs/components/switch.md}
+ * @see {@link https://terracotta-docs.pages.dev/components/switch}
  */
 export function Switch<T extends ValidComponent = 'button'>(props: SwitchProps<T>): JSX.Element {
   const [ref, setRef] = createForwardRef(props);

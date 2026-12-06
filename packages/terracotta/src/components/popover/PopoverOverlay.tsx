@@ -22,7 +22,7 @@ export type PopoverOverlayProps<T extends ValidComponent = 'div'> = HeadlessProp
  *
  * Renders a `<div>` by default.
  *
- * @see {@link https://github.com/lxsmnsyc/terracotta/blob/main/docs/components/popover.md}
+ * @see {@link https://terracotta-docs.pages.dev/components/popover}
  */
 export function PopoverOverlay<T extends ValidComponent = 'div'>(
   props: PopoverOverlayProps<T>,

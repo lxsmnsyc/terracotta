@@ -27,7 +27,7 @@ export type CheckboxIndicatorProps<T extends ValidComponent = 'button'> = Headle
  *
  * Renders a `<button>` by default.
  *
- * @see {@link https://github.com/lxsmnsyc/terracotta/blob/main/docs/components/checkbox.md}
+ * @see {@link https://terracotta-docs.pages.dev/components/checkbox}
  */
 export function CheckboxIndicator<T extends ValidComponent = 'button'>(
   props: CheckboxIndicatorProps<T>,

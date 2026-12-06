@@ -17,7 +17,7 @@ export type AlertDialogTitleProps<T extends ValidComponent = 'h2'> = HeadlessPro
  *
  * Renders an `<h2>` by default.
  *
- * @see {@link https://github.com/lxsmnsyc/terracotta/blob/main/docs/components/alert-dialog.md}
+ * @see {@link https://terracotta-docs.pages.dev/components/alert-dialog}
  */
 export function AlertDialogTitle<T extends ValidComponent = 'h2'>(
   props: AlertDialogTitleProps<T>,

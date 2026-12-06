@@ -18,7 +18,7 @@ export type CommandLabelProps<T extends ValidComponent = 'label'> = HeadlessProp
  *
  * Renders a `<label>` by default.
  *
- * @see {@link https://github.com/lxsmnsyc/terracotta/blob/main/docs/components/command.md}
+ * @see {@link https://terracotta-docs.pages.dev/components/command}
  */
 export function CommandLabel<T extends ValidComponent = 'label'>(
   props: CommandLabelProps<T>,

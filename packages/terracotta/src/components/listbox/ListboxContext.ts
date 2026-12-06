@@ -25,7 +25,7 @@ export const ListboxContext = createContext<ListboxContextData | null>(null);
  * ids for its button, label and options. Throws when called outside a
  * `Listbox`.
  *
- * @see {@link https://github.com/lxsmnsyc/terracotta/blob/main/docs/components/listbox.md}
+ * @see {@link https://terracotta-docs.pages.dev/components/listbox}
  */
 export function useListboxContext(componentName: string): ListboxContextData {
   const context = useContext(ListboxContext);

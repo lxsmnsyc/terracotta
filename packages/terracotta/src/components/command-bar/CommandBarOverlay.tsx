@@ -20,7 +20,7 @@ export type CommandBarOverlayProps<T extends ValidComponent = 'div'> = HeadlessP
  *
  * Renders a `<div>` by default.
  *
- * @see {@link https://github.com/lxsmnsyc/terracotta/blob/main/docs/components/command-bar.md}
+ * @see {@link https://terracotta-docs.pages.dev/components/command-bar}
  */
 export function CommandBarOverlay<T extends ValidComponent = 'p'>(
   props: CommandBarOverlayProps<T>,

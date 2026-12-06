@@ -24,7 +24,7 @@ export type CommandBarPanelProps<T extends ValidComponent = 'div'> = HeadlessPro
  *
  * Renders a `<div>` by default.
  *
- * @see {@link https://github.com/lxsmnsyc/terracotta/blob/main/docs/components/command-bar.md}
+ * @see {@link https://terracotta-docs.pages.dev/components/command-bar}
  */
 export function CommandBarPanel<T extends ValidComponent = 'div'>(
   props: CommandBarPanelProps<T>,

@@ -28,7 +28,7 @@ export type DisclosureButtonProps<T extends ValidComponent = 'button'> = Headles
  *
  * Renders a `<button>` by default.
  *
- * @see {@link https://github.com/lxsmnsyc/terracotta/blob/main/docs/components/disclosure.md}
+ * @see {@link https://terracotta-docs.pages.dev/components/disclosure}
  */
 export function DisclosureButton<T extends ValidComponent = 'button'>(
   props: DisclosureButtonProps<T>,

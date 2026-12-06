@@ -98,7 +98,7 @@ function isSelectUncontrolled<V, T extends ValidComponent = 'ul'>(
  *
  * Renders a `<ul>` by default.
  *
- * @see {@link https://github.com/lxsmnsyc/terracotta/blob/main/docs/components/select.md}
+ * @see {@link https://terracotta-docs.pages.dev/components/select}
  */
 export function Select<V, T extends ValidComponent = 'ul'>(props: SelectProps<V, T>): JSX.Element {
   return createMemo(() => {

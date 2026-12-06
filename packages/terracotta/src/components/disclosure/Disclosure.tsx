@@ -49,7 +49,7 @@ function isDisclosureUncontrolled<T extends ValidComponent = 'div'>(
  *
  * Renders a `<div>` by default.
  *
- * @see {@link https://github.com/lxsmnsyc/terracotta/blob/main/docs/components/disclosure.md}
+ * @see {@link https://terracotta-docs.pages.dev/components/disclosure}
  */
 export function Disclosure<T extends ValidComponent = 'div'>(
   props: DisclosureProps<T>,

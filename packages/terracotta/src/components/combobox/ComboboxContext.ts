@@ -30,7 +30,7 @@ export const ComboboxContext = createContext<ComboboxContextData | null>(null);
  * ids and the focus navigator shared by its options. Throws when called
  * outside a `Combobox`.
  *
- * @see {@link https://github.com/lxsmnsyc/terracotta/blob/main/docs/components/combobox.md}
+ * @see {@link https://terracotta-docs.pages.dev/components/combobox}
  */
 export function useComboboxContext(componentName: string): ComboboxContextData {
   const context = useContext(ComboboxContext);

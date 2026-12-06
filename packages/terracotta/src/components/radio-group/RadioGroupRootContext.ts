@@ -22,7 +22,7 @@ export const RadioGroupRootContext = createContext<RadioGroupRootContextData | n
  * Reads the nearest `RadioGroup`'s internal context, which holds the focus
  * navigator shared by its options. Throws when called outside a `RadioGroup`.
  *
- * @see {@link https://github.com/lxsmnsyc/terracotta/blob/main/docs/components/radio-group.md}
+ * @see {@link https://terracotta-docs.pages.dev/components/radio-group}
  */
 export function useRadioGroupRootContext(componentName: string): RadioGroupRootContextData {
   const context = useContext(RadioGroupRootContext);

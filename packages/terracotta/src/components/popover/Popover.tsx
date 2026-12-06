@@ -51,7 +51,7 @@ function isPopoverUncontrolled<T extends ValidComponent = 'div'>(
  *
  * Renders a `<div>` by default.
  *
- * @see {@link https://github.com/lxsmnsyc/terracotta/blob/main/docs/components/popover.md}
+ * @see {@link https://terracotta-docs.pages.dev/components/popover}
  */
 export function Popover<T extends ValidComponent = 'div'>(props: PopoverProps<T>): JSX.Element {
   const ownerID = createUniqueId();

@@ -8,7 +8,7 @@ export const SelectContext = createContext<FocusNavigator | null>(null);
  * Reads the nearest `Select`'s internal context, which holds the focus
  * navigator shared by its options. Throws when called outside a `Select`.
  *
- * @see {@link https://github.com/lxsmnsyc/terracotta/blob/main/docs/components/select.md}
+ * @see {@link https://terracotta-docs.pages.dev/components/select}
  */
 export function useSelectContext(componentName: string): FocusNavigator {
   const context = useContext(SelectContext);

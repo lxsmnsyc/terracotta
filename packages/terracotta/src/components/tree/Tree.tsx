@@ -86,7 +86,7 @@ function byDocumentOrder(a: HTMLElement, b: HTMLElement): number {
  *
  * Renders a `<ul>` by default.
  *
- * @see {@link https://github.com/lxsmnsyc/terracotta/blob/main/docs/components/tree.md}
+ * @see {@link https://terracotta-docs.pages.dev/components/tree}
  */
 export function Tree<V, T extends ValidComponent = 'ul'>(props: TreeProps<V, T>): JSX.Element {
   const ownerID = createUniqueId();

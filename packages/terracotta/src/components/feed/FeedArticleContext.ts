@@ -20,7 +20,7 @@ export const FeedArticleContext = createContext<FeedArticleContextData | null>(n
  * generated ids for its label and description. Throws when called outside a
  * `FeedArticle`.
  *
- * @see {@link https://github.com/lxsmnsyc/terracotta/blob/main/docs/components/feed.md}
+ * @see {@link https://terracotta-docs.pages.dev/components/feed}
  */
 export function useFeedArticleContext(componentName: string): FeedArticleContextData {
   const context = useContext(FeedArticleContext);

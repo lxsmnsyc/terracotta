@@ -18,7 +18,7 @@ export type AlertDialogDescriptionProps<T extends ValidComponent = 'p'> = Headle
  *
  * Renders a `<p>` by default.
  *
- * @see {@link https://github.com/lxsmnsyc/terracotta/blob/main/docs/components/alert-dialog.md}
+ * @see {@link https://terracotta-docs.pages.dev/components/alert-dialog}
  */
 export function AlertDialogDescription<T extends ValidComponent = 'p'>(
   props: AlertDialogDescriptionProps<T>,

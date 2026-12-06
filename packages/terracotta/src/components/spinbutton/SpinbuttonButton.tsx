@@ -79,7 +79,7 @@ function createStepButton(direction: 1 | -1) {
  *
  * Renders a `<button>` by default.
  *
- * @see {@link https://github.com/lxsmnsyc/terracotta/blob/main/docs/components/spinbutton.md}
+ * @see {@link https://terracotta-docs.pages.dev/components/spinbutton}
  */
 export const SpinbuttonIncrement = createStepButton(1);
 
@@ -91,6 +91,6 @@ export const SpinbuttonIncrement = createStepButton(1);
  *
  * Renders a `<button>` by default.
  *
- * @see {@link https://github.com/lxsmnsyc/terracotta/blob/main/docs/components/spinbutton.md}
+ * @see {@link https://terracotta-docs.pages.dev/components/spinbutton}
  */
 export const SpinbuttonDecrement = createStepButton(-1);

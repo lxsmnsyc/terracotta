@@ -35,7 +35,7 @@ export const SplitterContext = createContext<SplitterContextData | null>(null);
  * Reads the nearest `Splitter`'s internal context. Throws when called outside
  * a `Splitter`.
  *
- * @see {@link https://github.com/lxsmnsyc/terracotta/blob/main/docs/components/splitter.md}
+ * @see {@link https://terracotta-docs.pages.dev/components/splitter}
  */
 export function useSplitterContext(componentName: string): SplitterContextData {
   const context = useContext(SplitterContext);
@@ -46,7 +46,7 @@ export function useSplitterContext(componentName: string): SplitterContextData {
 /**
  * Reads the nearest splitter's state. Throws when called outside a `Splitter`.
  *
- * @see {@link https://github.com/lxsmnsyc/terracotta/blob/main/docs/components/splitter.md}
+ * @see {@link https://terracotta-docs.pages.dev/components/splitter}
  */
 export function useSplitterState(): SplitterStateProperties {
   return useSplitterContext('useSplitterState').state;
@@ -59,7 +59,7 @@ export interface SplitterStateRenderProps {
 /**
  * Passes the nearest splitter's state to a render prop.
  *
- * @see {@link https://github.com/lxsmnsyc/terracotta/blob/main/docs/components/splitter.md}
+ * @see {@link https://terracotta-docs.pages.dev/components/splitter}
  */
 export function SplitterStateChild(props: SplitterStateRenderProps): JSX.Element {
   const state = useSplitterState();

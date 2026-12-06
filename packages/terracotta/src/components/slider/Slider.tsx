@@ -102,7 +102,7 @@ function decimalsOf(value: number): number {
  *
  * Renders a `<div>` by default.
  *
- * @see {@link https://github.com/lxsmnsyc/terracotta/blob/main/docs/components/slider.md}
+ * @see {@link https://terracotta-docs.pages.dev/components/slider}
  */
 export function Slider<V extends SliderValue = number, T extends ValidComponent = 'div'>(
   props: SliderProps<V, T>,

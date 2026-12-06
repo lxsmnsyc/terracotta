@@ -18,7 +18,7 @@ export type CommandBarDescriptionProps<T extends ValidComponent = 'p'> = Headles
  *
  * Renders a `<p>` by default.
  *
- * @see {@link https://github.com/lxsmnsyc/terracotta/blob/main/docs/components/command-bar.md}
+ * @see {@link https://terracotta-docs.pages.dev/components/command-bar}
  */
 export function CommandBarDescription<T extends ValidComponent = 'p'>(
   props: CommandBarDescriptionProps<T>,

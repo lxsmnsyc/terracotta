@@ -22,7 +22,7 @@ export const TooltipContext = createContext<TooltipContextData | null>(null);
  * Reads the nearest `Tooltip`'s internal context, which holds the generated
  * ids for its trigger and panel. Throws when called outside a `Tooltip`.
  *
- * @see {@link https://github.com/lxsmnsyc/terracotta/blob/main/docs/components/tooltip.md}
+ * @see {@link https://terracotta-docs.pages.dev/components/tooltip}
  */
 export function useTooltipContext(componentName: string): TooltipContextData {
   const context = useContext(TooltipContext);

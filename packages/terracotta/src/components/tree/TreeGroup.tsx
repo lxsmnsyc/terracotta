@@ -19,7 +19,7 @@ export type TreeGroupProps<T extends ValidComponent = 'ul'> = HeadlessPropsWithR
  *
  * Renders a `<ul>` by default.
  *
- * @see {@link https://github.com/lxsmnsyc/terracotta/blob/main/docs/components/tree.md}
+ * @see {@link https://terracotta-docs.pages.dev/components/tree}
  */
 export function TreeGroup<T extends ValidComponent = 'ul'>(props: TreeGroupProps<T>): JSX.Element {
   const item = useTreeItemContext('TreeGroup');

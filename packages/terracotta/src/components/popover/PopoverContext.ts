@@ -20,7 +20,7 @@ export const PopoverContext = createContext<PopoverContextData | null>(null);
  * Reads the nearest `Popover`'s internal context, which holds the generated
  * ids for its button and panel. Throws when called outside a `Popover`.
  *
- * @see {@link https://github.com/lxsmnsyc/terracotta/blob/main/docs/components/popover.md}
+ * @see {@link https://terracotta-docs.pages.dev/components/popover}
  */
 export function usePopoverContext(componentName: string): PopoverContextData {
   const context = useContext(PopoverContext);

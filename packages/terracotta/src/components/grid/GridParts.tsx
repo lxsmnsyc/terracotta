@@ -18,7 +18,7 @@ export type GridHeadProps<T extends ValidComponent = 'thead'> = HeadlessProps<T>
  *
  * Renders a `<thead>` by default.
  *
- * @see {@link https://github.com/lxsmnsyc/terracotta/blob/main/docs/components/grid.md}
+ * @see {@link https://terracotta-docs.pages.dev/components/grid}
  */
 export function GridHead<T extends ValidComponent = 'thead'>(props: GridHeadProps<T>): JSX.Element {
   const rest = omit(props, 'as');
@@ -33,7 +33,7 @@ export type GridBodyProps<T extends ValidComponent = 'tbody'> = HeadlessProps<T>
  *
  * Renders a `<tbody>` by default.
  *
- * @see {@link https://github.com/lxsmnsyc/terracotta/blob/main/docs/components/grid.md}
+ * @see {@link https://terracotta-docs.pages.dev/components/grid}
  */
 export function GridBody<T extends ValidComponent = 'tbody'>(props: GridBodyProps<T>): JSX.Element {
   const rest = omit(props, 'as');
@@ -49,7 +49,7 @@ export type GridFootProps<T extends ValidComponent = 'tfoot'> = HeadlessProps<T>
  *
  * Renders a `<tfoot>` by default.
  *
- * @see {@link https://github.com/lxsmnsyc/terracotta/blob/main/docs/components/grid.md}
+ * @see {@link https://terracotta-docs.pages.dev/components/grid}
  */
 export function GridFoot<T extends ValidComponent = 'tfoot'>(props: GridFootProps<T>): JSX.Element {
   const rest = omit(props, 'as');
@@ -64,7 +64,7 @@ export type GridRowProps<T extends ValidComponent = 'tr'> = HeadlessProps<T>;
  *
  * Renders a `<tr>` by default.
  *
- * @see {@link https://github.com/lxsmnsyc/terracotta/blob/main/docs/components/grid.md}
+ * @see {@link https://terracotta-docs.pages.dev/components/grid}
  */
 export function GridRow<T extends ValidComponent = 'tr'>(props: GridRowProps<T>): JSX.Element {
   const rest = omit(props, 'as');
@@ -80,7 +80,7 @@ export type GridCellProps<T extends ValidComponent = 'td'> = HeadlessProps<T>;
  *
  * Renders a `<td>` by default.
  *
- * @see {@link https://github.com/lxsmnsyc/terracotta/blob/main/docs/components/grid.md}
+ * @see {@link https://terracotta-docs.pages.dev/components/grid}
  */
 export function GridCell<T extends ValidComponent = 'td'>(props: GridCellProps<T>): JSX.Element {
   const rest = omit(props, 'as');
@@ -96,7 +96,7 @@ export type GridColumnHeaderProps<T extends ValidComponent = 'th'> = HeadlessPro
  *
  * Renders a `<th>` by default.
  *
- * @see {@link https://github.com/lxsmnsyc/terracotta/blob/main/docs/components/grid.md}
+ * @see {@link https://terracotta-docs.pages.dev/components/grid}
  */
 export function GridColumnHeader<T extends ValidComponent = 'th'>(
   props: GridColumnHeaderProps<T>,
@@ -113,7 +113,7 @@ export type GridRowHeaderProps<T extends ValidComponent = 'th'> = HeadlessProps<
  *
  * Renders a `<th>` by default.
  *
- * @see {@link https://github.com/lxsmnsyc/terracotta/blob/main/docs/components/grid.md}
+ * @see {@link https://terracotta-docs.pages.dev/components/grid}
  */
 export function GridRowHeader<T extends ValidComponent = 'th'>(
   props: GridRowHeaderProps<T>,

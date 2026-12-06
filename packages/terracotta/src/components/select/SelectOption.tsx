@@ -41,7 +41,7 @@ export type SelectOptionProps<V, T extends ValidComponent = 'li'> = HeadlessProp
  *
  * Renders an `<li>` by default.
  *
- * @see {@link https://github.com/lxsmnsyc/terracotta/blob/main/docs/components/select.md}
+ * @see {@link https://terracotta-docs.pages.dev/components/select}
  */
 export function SelectOption<V, T extends ValidComponent = 'li'>(
   props: SelectOptionProps<V, T>,

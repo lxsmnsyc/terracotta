@@ -13,7 +13,7 @@ export type TreeItemLabelProps<T extends ValidComponent = 'span'> = HeadlessProp
  *
  * Renders a `<span>` by default.
  *
- * @see {@link https://github.com/lxsmnsyc/terracotta/blob/main/docs/components/tree.md}
+ * @see {@link https://terracotta-docs.pages.dev/components/tree}
  */
 export function TreeItemLabel<T extends ValidComponent = 'span'>(
   props: TreeItemLabelProps<T>,

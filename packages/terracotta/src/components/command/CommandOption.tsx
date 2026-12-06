@@ -43,7 +43,7 @@ export type CommandOptionProps<V, T extends ValidComponent = 'li'> = HeadlessPro
  *
  * Renders an `<li>` by default.
  *
- * @see {@link https://github.com/lxsmnsyc/terracotta/blob/main/docs/components/command.md}
+ * @see {@link https://terracotta-docs.pages.dev/components/command}
  */
 export function CommandOption<V, T extends ValidComponent = 'li'>(
   props: CommandOptionProps<V, T>,

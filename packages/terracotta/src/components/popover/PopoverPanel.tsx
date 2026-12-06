@@ -38,7 +38,7 @@ export type PopoverPanelProps<T extends ValidComponent = 'div'> = HeadlessPropsW
  *
  * Renders a `<div>` by default.
  *
- * @see {@link https://github.com/lxsmnsyc/terracotta/blob/main/docs/components/popover.md}
+ * @see {@link https://terracotta-docs.pages.dev/components/popover}
  */
 export function PopoverPanel<T extends ValidComponent = 'div'>(
   props: PopoverPanelProps<T>,

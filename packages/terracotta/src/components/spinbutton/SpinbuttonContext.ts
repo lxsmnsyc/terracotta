@@ -55,7 +55,7 @@ export const SpinbuttonContext = createContext<SpinbuttonContextData | null>(nul
  * Reads the nearest `Spinbutton`'s internal context. Throws when called outside
  * a `Spinbutton`.
  *
- * @see {@link https://github.com/lxsmnsyc/terracotta/blob/main/docs/components/spinbutton.md}
+ * @see {@link https://terracotta-docs.pages.dev/components/spinbutton}
  */
 export function useSpinbuttonContext(componentName: string): SpinbuttonContextData {
   const context = useContext(SpinbuttonContext);
@@ -67,7 +67,7 @@ export function useSpinbuttonContext(componentName: string): SpinbuttonContextDa
  * Reads the nearest spinbutton's state. Throws when called outside a
  * `Spinbutton`.
  *
- * @see {@link https://github.com/lxsmnsyc/terracotta/blob/main/docs/components/spinbutton.md}
+ * @see {@link https://terracotta-docs.pages.dev/components/spinbutton}
  */
 export function useSpinbuttonState(): SpinbuttonStateProperties {
   return useSpinbuttonContext('useSpinbuttonState').state;
@@ -80,7 +80,7 @@ export interface SpinbuttonStateRenderProps {
 /**
  * Passes the nearest spinbutton's state to a render prop.
  *
- * @see {@link https://github.com/lxsmnsyc/terracotta/blob/main/docs/components/spinbutton.md}
+ * @see {@link https://terracotta-docs.pages.dev/components/spinbutton}
  */
 export function SpinbuttonStateChild(props: SpinbuttonStateRenderProps): JSX.Element {
   const state = useSpinbuttonState();

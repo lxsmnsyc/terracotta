@@ -38,7 +38,7 @@ export type ListboxOptionsProps<V, T extends ValidComponent = 'ul'> = HeadlessPr
  *
  * Renders a `<ul>` by default.
  *
- * @see {@link https://github.com/lxsmnsyc/terracotta/blob/main/docs/components/listbox.md}
+ * @see {@link https://terracotta-docs.pages.dev/components/listbox}
  */
 export function ListboxOptions<V, T extends ValidComponent = 'ul'>(
   props: ListboxOptionsProps<V, T>,

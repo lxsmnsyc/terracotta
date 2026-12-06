@@ -22,7 +22,7 @@ export type DisclosurePanelProps<T extends ValidComponent = 'div'> = HeadlessPro
  *
  * Renders a `<div>` by default.
  *
- * @see {@link https://github.com/lxsmnsyc/terracotta/blob/main/docs/components/disclosure.md}
+ * @see {@link https://terracotta-docs.pages.dev/components/disclosure}
  */
 export function DisclosurePanel<T extends ValidComponent = 'div'>(
   props: DisclosurePanelProps<T>,

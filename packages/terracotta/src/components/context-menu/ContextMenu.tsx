@@ -51,7 +51,7 @@ function isContextMenuUncontrolled<T extends ValidComponent = 'div'>(
  *
  * Renders a `<div>` by default.
  *
- * @see {@link https://github.com/lxsmnsyc/terracotta/blob/main/docs/components/context-menu.md}
+ * @see {@link https://terracotta-docs.pages.dev/components/context-menu}
  */
 export function ContextMenu<T extends ValidComponent = 'div'>(
   props: ContextMenuProps<T>,

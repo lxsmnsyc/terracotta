@@ -23,7 +23,7 @@ export type DialogPanelProps<T extends ValidComponent = 'div'> = HeadlessPropsWi
  *
  * Renders a `<div>` by default.
  *
- * @see {@link https://github.com/lxsmnsyc/terracotta/blob/main/docs/components/dialog.md}
+ * @see {@link https://terracotta-docs.pages.dev/components/dialog}
  */
 export function DialogPanel<T extends ValidComponent = 'div'>(
   props: DialogPanelProps<T>,

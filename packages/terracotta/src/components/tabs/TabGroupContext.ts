@@ -16,7 +16,7 @@ export const TabGroupContext = createContext<TabGroupContextData<unknown> | null
  * Reads the nearest `TabGroup`'s internal context, which holds the id prefix
  * that links each tab to its panel. Throws when called outside a `TabGroup`.
  *
- * @see {@link https://github.com/lxsmnsyc/terracotta/blob/main/docs/components/tabs.md}
+ * @see {@link https://terracotta-docs.pages.dev/components/tabs}
  */
 export function useTabGroupContext<V>(componentName: string): TabGroupContextData<V> {
   const context = useContext(TabGroupContext);

@@ -20,7 +20,7 @@ export type ComboboxLabelProps<T extends ValidComponent = 'label'> = HeadlessPro
  *
  * Renders a `<label>` by default.
  *
- * @see {@link https://github.com/lxsmnsyc/terracotta/blob/main/docs/components/combobox.md}
+ * @see {@link https://terracotta-docs.pages.dev/components/combobox}
  */
 export function ComboboxLabel<T extends ValidComponent = 'label'>(
   props: ComboboxLabelProps<T>,

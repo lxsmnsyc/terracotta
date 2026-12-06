@@ -40,7 +40,7 @@ export type ButtonProps<T extends ValidComponent = 'button'> = HeadlessPropsWith
  *
  * Renders a `<button>` by default.
  *
- * @see {@link https://github.com/lxsmnsyc/terracotta/blob/main/docs/components/button.md}
+ * @see {@link https://terracotta-docs.pages.dev/components/button}
  */
 export function Button<T extends ValidComponent = 'button'>(props: ButtonProps<T>): JSX.Element {
   const [internalRef, setInternalRef] = createForwardRef(props);

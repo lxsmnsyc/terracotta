@@ -30,7 +30,7 @@ export type AccordionPanelProps<T extends ValidComponent = 'div'> = HeadlessProp
  *
  * Renders a `<div>` by default.
  *
- * @see {@link https://github.com/lxsmnsyc/terracotta/blob/main/docs/components/accordion.md}
+ * @see {@link https://terracotta-docs.pages.dev/components/accordion}
  */
 export function AccordionPanel<T extends ValidComponent = 'div'>(
   props: AccordionPanelProps<T>,

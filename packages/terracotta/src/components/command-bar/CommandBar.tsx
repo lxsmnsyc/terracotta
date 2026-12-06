@@ -54,7 +54,7 @@ function isCommandBarUncontrolled<T extends ValidComponent = 'div'>(
  *
  * Renders a `<div>` by default.
  *
- * @see {@link https://github.com/lxsmnsyc/terracotta/blob/main/docs/components/command-bar.md}
+ * @see {@link https://terracotta-docs.pages.dev/components/command-bar}
  */
 export function CommandBar<T extends ValidComponent = 'div'>(
   props: CommandBarProps<T>,

@@ -44,7 +44,7 @@ export type ComboboxOptionProps<V, T extends ValidComponent = 'li'> = HeadlessPr
  *
  * Renders an `<li>` by default.
  *
- * @see {@link https://github.com/lxsmnsyc/terracotta/blob/main/docs/components/combobox.md}
+ * @see {@link https://terracotta-docs.pages.dev/components/combobox}
  */
 export function ComboboxOption<V, T extends ValidComponent = 'li'>(
   props: ComboboxOptionProps<V, T>,

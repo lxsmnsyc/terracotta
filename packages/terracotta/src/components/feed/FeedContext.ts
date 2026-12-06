@@ -18,7 +18,7 @@ export const FeedContext = createContext<FeedContextData | null>(null);
  * Reads the nearest `Feed`'s internal context, which holds the generated ids.
  * Throws when called outside a `Feed`.
  *
- * @see {@link https://github.com/lxsmnsyc/terracotta/blob/main/docs/components/feed.md}
+ * @see {@link https://terracotta-docs.pages.dev/components/feed}
  */
 export function useFeedContext(componentName: string): FeedContextData {
   const context = useContext(FeedContext);
