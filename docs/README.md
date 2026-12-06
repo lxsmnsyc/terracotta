@@ -110,7 +110,7 @@ Two stylesheets get painted, and both are written purely in the tokens that
 - `src/styles/chrome.css` (and `prose.css`), the site's own furniture.
 - `src/styles/demos.css`, the **demo vocabulary**: the class names every file
   in `src/demos` uses. Demos carry no styles and no theme-specific classes, so
-  this one file dresses all forty-seven of them.
+  this one file dresses every one of them.
 
 A theme is therefore only a token block scoped to `html[data-theme="<id>"]`.
 `terracotta.css` is exactly that and nothing more. Beyond tokens it may also
@@ -154,7 +154,7 @@ can select on that model directly, and this theme does. It draws every element
 that is expanded, active, selected, checked, pressed, matched or disabled as
 you use it. Two channels keep overlapping states legible: an outline outside
 the box for what a component is *doing*, a hairline ring inside for what it
-*holds*. Neither participates in layout, so all forty-seven demos keep their
+*holds*. Neither participates in layout, so every demo keeps its
 geometry. It doubles as a live legend for the "State attributes" table on every
 component page, and because the docs chrome is built out of Terracotta too, the
 theme picker annotates itself while you use it.

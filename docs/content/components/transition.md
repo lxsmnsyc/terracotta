@@ -212,7 +212,7 @@ with nothing to animate simply moves straight to the next step.
 
 | Element | Attribute | Present when |
 | --- | --- | --- |
-| `Transition` / `TransitionChild` | `tc-transition` | Always, carrying the current phase |
+| `Transition` / `TransitionChild` | `tc-transition` | Once a transition has started, carrying the current phase |
 | `Transition` / `TransitionChild` | `inert` | While leaving, and for as long as the element stays mounted afterwards |
 
 The phase values, in order:

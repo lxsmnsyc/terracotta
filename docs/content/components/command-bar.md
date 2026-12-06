@@ -282,7 +282,7 @@ any descendant. Full reference in
 
 | Key | Action |
 | --- | --- |
-| <kbd>Cmd</kbd>/<kbd>Ctrl</kbd>+<kbd>K</kbd> | Opens the bar, from anywhere on the page |
+| <kbd>Cmd</kbd>/<kbd>Ctrl</kbd>+<kbd>K</kbd> | Opens the bar, from anywhere on the page, unless an earlier handler called `preventDefault()` |
 | <kbd>Escape</kbd> | Closes it (handled by `CommandBarPanel`) |
 | <kbd>Tab</kbd> / <kbd>Shift</kbd>+<kbd>Tab</kbd> | Cycles focus within the panel |
 

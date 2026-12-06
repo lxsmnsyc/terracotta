@@ -8,7 +8,8 @@ Gives any element the behaviour of a button: the `button` role, a sensible
 
 `Button` is the base for `Toggle`, `MenuItem`, `ListboxOption`, `SelectOption`,
 `Tab`, `RadioGroupOption`, `CheckboxIndicator`, `AccordionButton`,
-`DisclosureButton`, `PopoverButton` and `ListboxButton`. That is why they all
+`DisclosureButton`, `PopoverButton`, `ListboxButton`, `ComboboxOption`,
+`CommandOption` and `Switch`. That is why they all
 accept `disabled` and behave alike.
 
 ```tsx

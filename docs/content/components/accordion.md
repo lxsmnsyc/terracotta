@@ -203,7 +203,7 @@ can use whichever reads better. The button also carries `aria-expanded`, and
 with `unmount={false}`.
 
 An open section that cannot be closed, because `toggleable` is off, has
-`aria-disabled="true"` on its button. The button stays focusable. Only the
+`aria-disabled="true"` on its button, which carries `"false"` otherwise. The button stays focusable. Only the
 button and the panel get ARIA attributes. The `Accordion` and `AccordionItem`
 elements mark disabled state with `tc-disabled` only.
 

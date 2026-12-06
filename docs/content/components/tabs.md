@@ -277,7 +277,7 @@ default.
 | *…rest* | props of `as` | none | Forwarded to the rendered element. |
 
 Rendered attributes include `role="tab"`, `aria-selected`, `aria-controls`, a
-derived `id`, and `tabindex`, which is `0` while selected and `-1` otherwise.
+derived `id`, and `tabindex`, which is `0` on the selected tab, or on the first enabled tab when none is selected, and `-1` otherwise.
 
 ### `<TabPanel>`
 
@@ -287,12 +287,12 @@ The content for one tab. Renders a `<div>` by default. Does not take a `ref`.
 | --- | --- | --- | --- |
 | `as` | `ValidConstructor` | `'div'` | Element or component to render as. |
 | `value` | `V` | *required* | Must match the `value` of its `Tab`. |
-| `unmount` | `boolean` | `true` | Whether the panel is removed from the DOM when its tab is not selected. |
+| `unmount` | `boolean \| 'offscreen'` | `true` | Whether the panel is removed from the DOM when its tab is not selected. |
 | `children` | `JSX.Element` \| `(state: SelectOptionStateProperties) => JSX.Element` | none | Contents, or a render prop. |
 | *…rest* | props of `as` | none | Forwarded to the rendered element. |
 
 Rendered attributes include `role="tabpanel"`, `aria-labelledby`, a derived
-`id`, and `tabindex`, which is `0` while selected and `-1` otherwise.
+`id`, and `tabindex`, which is `0` on the selected tab, or on the first enabled tab when none is selected, and `-1` otherwise.
 
 `TabList`, `Tab` and `TabPanel` throw outside a `<TabGroup>`. `Tab` also
 requires a `<TabList>`.

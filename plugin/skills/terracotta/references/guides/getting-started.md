@@ -40,7 +40,7 @@ import { useDisclosureState } from 'terracotta/states';
 
 Each page in this documentation opens with the exact import line for what it
 covers. Importing a component pulls in that component and nothing else, so a
-page that uses one widget never pays for the other twenty-two.
+page that uses one widget never pays for the others.
 
 ## Your first component
 
@@ -111,6 +111,6 @@ resolves to nothing here.
 
 ## Where to go next
 
-- [Component reference](../README.md#components): every component, part by part
+- [Component reference](../components/accordion.md): every component, part by part
 - [State primitives](../states.md): the reactive stores underneath, which you
   can also use on their own
