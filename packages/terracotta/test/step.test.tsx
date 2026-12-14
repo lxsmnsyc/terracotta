@@ -1,6 +1,6 @@
 import { fc, test } from '@fast-check/vitest';
 import type { JSX } from '@solidjs/web';
-import { cleanup, render, screen } from '@solidjs/testing-library';
+import { cleanup, fireEvent, render, screen } from '@solidjs/testing-library';
 import { describe, expect, it } from 'vitest';
 import { Slider, SliderThumb, SliderTrack } from '../src/components/slider';
 import { Spinbutton, SpinbuttonInput } from '../src/components/spinbutton';
@@ -159,6 +159,87 @@ describe('snapToStep', () => {
     expect(snapToStep(-1, -min, 1, 0.1)).toBeGreaterThanOrEqual(-min);
     expect(snapToStep(-1, min, undefined, 0.1)).toBe(min);
   });
+
+  it('keeps the value when the grid arithmetic overflows', () => {
+    // 0.5 / 5e-324 is Infinity, which used to land the value on the maximum.
+    expect(snapToStep(0.5, 0, 1, 5e-324)).toBe(0.5);
+    expect(snapToStep(1.797693134862316e307, undefined, undefined, 0.1)).toBe(
+      1.797693134862316e307,
+    );
+  });
+});
+
+type OpenGrid = { min: number | undefined; max: number | undefined; step: number };
+
+// Spinbutton bounds are optional, so each side may be left out.
+const openGrid = fc
+  .tuple(grid, fc.boolean(), fc.boolean())
+  .map(([g, hasMin, hasMax]): OpenGrid => ({
+    min: hasMin ? g.min : undefined,
+    max: hasMax ? g.max : undefined,
+    step: g.step,
+  }));
+
+function generateValueNearOpen(g: OpenGrid): fc.Arbitrary<number> {
+  const low = (g.min ?? g.max ?? 0) - 1e4;
+  const high = (g.max ?? g.min ?? 0) + 1e4;
+  return fc.double({ min: low, max: high, noNaN: true });
+}
+
+function generateOpenGridAndValues(): fc.Arbitrary<[OpenGrid, number, number]> {
+  return openGrid.chain((g) =>
+    fc.tuple(fc.constant(g), generateValueNearOpen(g), generateValueNearOpen(g)),
+  );
+}
+
+function snapOpen(value: number, g: OpenGrid): number {
+  return snapToStep(value, g.min, g.max, g.step) + 0;
+}
+
+describe('snapToStep with optional bounds', () => {
+  test.prop([generateOpenGridAndValues()])('stays inside the bounds it is given', ([g, value]) => {
+    const result = snapOpen(value, g);
+    if (g.min != null) {
+      expect(result).toBeGreaterThanOrEqual(g.min);
+    }
+    if (g.max != null) {
+      expect(result).toBeLessThanOrEqual(g.max);
+    }
+  });
+
+  test.prop([generateOpenGridAndValues()])(
+    'counts the grid from the minimum, or from 0 without one',
+    ([g, value]) => {
+      const result = snapOpen(value, g);
+      if (result !== g.max && result !== g.min) {
+        const base = g.min ?? 0;
+        const steps = (result - base) / g.step;
+        const ulps = (Math.max(Math.abs(result), Math.abs(base), 1) * Number.EPSILON * 8) / g.step;
+        expect(Math.abs(steps - Math.round(steps))).toBeLessThanOrEqual(1e-9 + ulps);
+      }
+    },
+  );
+
+  test.prop([generateOpenGridAndValues()])(
+    'keeps no more decimals than the base and the step',
+    ([g, value]) => {
+      const result = snapOpen(value, g);
+      if (result !== g.max) {
+        const allowed = Math.max(countDecimals(g.min ?? 0), countDecimals(g.step));
+        expect(countDecimals(result)).toBeLessThanOrEqual(allowed);
+      }
+    },
+  );
+
+  test.prop([generateOpenGridAndValues()])('changes nothing when applied twice', ([g, value]) => {
+    const once = snapOpen(value, g);
+    expect(snapOpen(once, g)).toBe(once);
+  });
+
+  test.prop([generateOpenGridAndValues()])('keeps the order of its inputs', ([g, a, b]) => {
+    const [low, high] = a <= b ? [a, b] : [b, a];
+    expect(snapOpen(low, g)).toBeLessThanOrEqual(snapOpen(high, g));
+  });
 });
 
 // Called inside the Slider, so each thumb finds its context.
@@ -209,6 +290,31 @@ describe('Slider values', () => {
   });
 });
 
+// Text a person could type or paste: numbers in every notation, and noise.
+const typed = fc.oneof(
+  fc.string(),
+  fc.double().map(String),
+  fc.integer().map(String),
+  fc.constantFrom(
+    '',
+    ' ',
+    '-',
+    '.',
+    '1.',
+    '-0',
+    '1e400',
+    '-1e400',
+    'Infinity',
+    'NaN',
+    '0x10',
+    '1_000',
+    '1,5',
+  ),
+  // Near the float limit, where the grid arithmetic overflows.
+  fc.double({ min: 1e306, max: Number.MAX_VALUE, noNaN: true }).map(String),
+  fc.double({ min: -Number.MAX_VALUE, max: -1e306, noNaN: true }).map(String),
+);
+
 describe('Spinbutton values', () => {
   it('stays inside a minimum with more than 100 decimals', () => {
     render(() => (
@@ -218,6 +324,39 @@ describe('Spinbutton values', () => {
     ));
     expect(screen.getByRole('spinbutton')).toHaveAttribute('aria-valuenow', '5e-324');
   });
+
+  test.prop([openGrid, fc.array(typed, { minLength: 1, maxLength: 3 })])(
+    'stay finite and inside the bounds whatever text is committed',
+    (g, texts) => {
+      try {
+        render(() => (
+          <Spinbutton defaultValue={g.min ?? 0} min={g.min} max={g.max} step={g.step}>
+            <SpinbuttonInput aria-label="Quantity" />
+          </Spinbutton>
+        ));
+        const field = screen.getByRole('spinbutton');
+        if (!(field instanceof HTMLInputElement)) {
+          throw new Error('Expected an input');
+        }
+        for (const text of texts) {
+          field.focus();
+          field.value = text;
+          fireEvent.input(field);
+          field.blur();
+          const value = Number(field.getAttribute('aria-valuenow'));
+          expect(Number.isFinite(value)).toBe(true);
+          if (g.min != null) {
+            expect(value).toBeGreaterThanOrEqual(g.min);
+          }
+          if (g.max != null) {
+            expect(value).toBeLessThanOrEqual(g.max);
+          }
+        }
+      } finally {
+        cleanup();
+      }
+    },
+  );
 
   it('renders with a step too small for toFixed', () => {
     render(() => (

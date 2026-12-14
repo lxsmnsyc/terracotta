@@ -31,7 +31,12 @@ export function snapToStep(
     return max;
   }
   const base = min ?? 0;
-  const snapped = Math.round((value - base) / step) * step + base;
+  let snapped = Math.round((value - base) / step) * step + base;
+  // Past about 1e307 the grid arithmetic overflows to Infinity. Floats that
+  // large are further apart than any step, so the value is already a stop.
+  if (!Number.isFinite(snapped)) {
+    snapped = value;
+  }
   // The grid starts at `base`, so its decimals count as much as the step's.
   let result = Number(snapped.toFixed(Math.max(countDecimals(base), countDecimals(step))));
   // Clamped after rounding: a bound with more than 100 decimals rounds past

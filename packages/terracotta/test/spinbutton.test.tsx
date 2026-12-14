@@ -202,6 +202,20 @@ describe('Spinbutton typing', () => {
     expect(getField()).not.toHaveAttribute('aria-invalid');
   });
 
+  it('keeps a typed number too large for the step grid', () => {
+    render(() => (
+      <Spinbutton defaultValue={0} step={0.1}>
+        <SpinbuttonLabel>Adults</SpinbuttonLabel>
+        <SpinbuttonInput />
+      </Spinbutton>
+    ));
+    getField().focus();
+    type('1.797693134862316e+307');
+    getField().blur();
+
+    expect(getField()).toHaveAttribute('aria-valuenow', '1.797693134862316e+307');
+  });
+
   it('drops text that is not a number on blur', () => {
     renderSpinbutton();
     getField().focus();
