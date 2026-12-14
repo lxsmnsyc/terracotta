@@ -32,8 +32,9 @@ export function snapToStep(
   }
   const base = min ?? 0;
   let snapped = Math.round((value - base) / step) * step + base;
-  // Past about 1e307 the grid arithmetic overflows to Infinity. Floats that
-  // large are further apart than any step, so the value is already a stop.
+  // A value near the float limit, or a step below about 1e-300, overflows
+  // the grid arithmetic to Infinity. Either way the step is smaller than the
+  // gap between floats near the value, so the value is already a stop.
   if (!Number.isFinite(snapped)) {
     snapped = value;
   }
