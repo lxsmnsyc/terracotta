@@ -157,6 +157,7 @@ describe('snapToStep', () => {
     const min = 5e-324;
     expect(snapToStep(0, min, 1, 0.1)).toBe(min);
     expect(snapToStep(-1, -min, 1, 0.1)).toBeGreaterThanOrEqual(-min);
+    expect(snapToStep(-1, min, undefined, 0.1)).toBe(min);
   });
 });
 
@@ -209,6 +210,15 @@ describe('Slider values', () => {
 });
 
 describe('Spinbutton values', () => {
+  it('stays inside a minimum with more than 100 decimals', () => {
+    render(() => (
+      <Spinbutton defaultValue={0} min={5e-324} max={1} step={0.1}>
+        <SpinbuttonInput aria-label="Quantity" />
+      </Spinbutton>
+    ));
+    expect(screen.getByRole('spinbutton')).toHaveAttribute('aria-valuenow', '5e-324');
+  });
+
   it('renders with a step too small for toFixed', () => {
     render(() => (
       <Spinbutton defaultValue={5} step={1e-101}>

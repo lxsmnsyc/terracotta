@@ -15,19 +15,32 @@ export function countDecimals(value: number): number {
 }
 
 /**
- * Snaps `value` to the grid of `step` counted from `min`, inside `[min, max]`.
- * Expects `min <= max` and `step > 0`.
+ * Snaps `value` to the grid of `step` counted from `min`, or from 0 without
+ * one, and keeps it inside the bounds that are given. Expects `min <= max`
+ * when both are given, and `step > 0`.
  */
-export function snapToStep(value: number, min: number, max: number, step: number): number {
+export function snapToStep(
+  value: number,
+  min: number | undefined,
+  max: number | undefined,
+  step: number,
+): number {
   // The maximum is always a stop, even when it is not on the step grid, so
   // End reaches it.
-  if (value >= max) {
+  if (max != null && value >= max) {
     return max;
   }
-  const snapped = Math.round((value - min) / step) * step + min;
-  // The grid starts at `min`, so its decimals count as much as the step's.
-  const rounded = Number(snapped.toFixed(Math.max(countDecimals(min), countDecimals(step))));
+  const base = min ?? 0;
+  const snapped = Math.round((value - base) / step) * step + base;
+  // The grid starts at `base`, so its decimals count as much as the step's.
+  let result = Number(snapped.toFixed(Math.max(countDecimals(base), countDecimals(step))));
   // Clamped after rounding: a bound with more than 100 decimals rounds past
   // itself.
-  return Math.min(max, Math.max(min, rounded));
+  if (min != null && result < min) {
+    result = min;
+  }
+  if (max != null && result > max) {
+    result = max;
+  }
+  return result;
 }
