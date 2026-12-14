@@ -3,6 +3,7 @@ import { createMemo, createSignal, createUniqueId, For, omit, untrack } from 'so
 import { createPresence } from '../../utils/create-presence';
 import type { HeadlessProps } from '../../utils/dynamic-prop';
 import { renderChildren } from '../../utils/render-children';
+import { snapToStep } from '../../utils/step';
 import { createDisabledState } from '../../utils/state-props';
 import type { SliderStateProperties, SliderStateRenderProps } from './SliderContext';
 import { SliderContext } from './SliderContext';
@@ -82,17 +83,6 @@ const SLIDER_OPTIONS = [
 ] as const;
 
 /**
- * The number of decimals in `value`, so snapped values do not drift. It reads
- * exponent forms such as `1e-7` too.
- */
-function decimalsOf(value: number): number {
-  const [mantissa, exponent] = String(value).split('e');
-  const index = mantissa.indexOf('.');
-  const digits = index === -1 ? 0 : mantissa.length - index - 1;
-  return Math.max(0, digits - Number(exponent ?? 0));
-}
-
-/**
  * Picks a number from a range, following the ARIA slider pattern. The value is
  * set with the arrow keys, Home, End, Page Up and Page Down on a thumb, or by
  * pressing and dragging on the track.
@@ -117,18 +107,7 @@ export function Slider<V extends SliderValue = number, T extends ValidComponent 
   const disabled = (): boolean => !!props.disabled;
 
   function snap(value: number): number {
-    const lo = min();
-    const hi = max();
-    const size = step();
-    // The maximum is always a stop, even when it is not on the step grid, so
-    // End reaches it.
-    if (value >= hi) {
-      return hi;
-    }
-    const snapped = Math.round((value - lo) / size) * size + lo;
-    const clamped = Math.min(hi, Math.max(lo, snapped));
-    // The grid starts at `lo`, so its decimals count as much as the step's.
-    return Number(clamped.toFixed(Math.max(decimalsOf(lo), decimalsOf(size))));
+    return snapToStep(value, min(), max(), step());
   }
 
   function normalize(value: SliderValue): number[] {

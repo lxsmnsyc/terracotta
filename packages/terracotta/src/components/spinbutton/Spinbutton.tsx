@@ -4,6 +4,7 @@ import { createPresence } from '../../utils/create-presence';
 import type { HeadlessProps } from '../../utils/dynamic-prop';
 import { renderChildren } from '../../utils/render-children';
 import { createDisabledState } from '../../utils/state-props';
+import { snapToStep } from '../../utils/step';
 import type { SpinbuttonStateProperties, SpinbuttonStateRenderProps } from './SpinbuttonContext';
 import { SpinbuttonContext } from './SpinbuttonContext';
 import { SPINBUTTON_TAG } from './tags';
@@ -70,17 +71,6 @@ const SPINBUTTON_OPTIONS = [
   'onChange',
 ] as const;
 
-/**
- * The number of decimals in `value`, so stepped values do not drift. It reads
- * exponent forms such as `1e-7` too.
- */
-function decimalsOf(value: number): number {
-  const [mantissa, exponent] = String(value).split('e');
-  const index = mantissa.indexOf('.');
-  const digits = index === -1 ? 0 : mantissa.length - index - 1;
-  return Math.max(0, digits - Number(exponent ?? 0));
-}
-
 function defaultParse(text: string): number {
   return text.trim() === '' ? Number.NaN : Number(text);
 }
@@ -110,32 +100,8 @@ export function Spinbutton<T extends ValidComponent = 'div'>(
   const step = (): number => (props.step && props.step > 0 ? props.step : 1);
   const disabled = (): boolean => !!props.disabled;
 
-  function clamp(value: number): number {
-    const lo = min();
-    const hi = max();
-    let result = value;
-    if (lo != null && result < lo) {
-      result = lo;
-    }
-    if (hi != null && result > hi) {
-      result = hi;
-    }
-    return result;
-  }
-
-  // Snaps to the step counted from the minimum, or from 0 without one.
   function snap(value: number): number {
-    const hi = max();
-    // The maximum is always a stop, even when it is not on the step grid, so
-    // End reaches it.
-    if (hi != null && value >= hi) {
-      return hi;
-    }
-    const base = min() ?? 0;
-    const size = step();
-    const snapped = Math.round((value - base) / size) * size + base;
-    // The grid starts at `base`, so its decimals count as much as the step's.
-    return Number(clamp(snapped).toFixed(Math.max(decimalsOf(base), decimalsOf(size))));
+    return snapToStep(value, min(), max(), step());
   }
 
   const [internal, setInternal] = createSignal(
