@@ -87,7 +87,9 @@ export function createSingleSelectState<T>(
     },
     select(value): void {
       if (!untrack(isDisabled)) {
-        if (options.toggleable && equals(untrack(selectedValue) as T, value)) {
+        const current = untrack(selectedValue);
+        // `by` takes two values, so an empty selection never reaches it.
+        if (options.toggleable && current !== undefined && equals(current, value)) {
           setSelectedValue(undefined);
         } else {
           setSelectedValue(value);

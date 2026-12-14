@@ -90,6 +90,20 @@ describe('Single select state', () => {
     dispose();
   });
 
+  it('does not pass an empty selection to `by`', () => {
+    const [state, dispose] = withRoot(() =>
+      createSingleSelectState<User>({
+        defaultValue: undefined,
+        toggleable: true,
+        by: byId,
+      }),
+    );
+    state.select(ADA);
+    flush();
+    expect(state.isSelected(ADA)).toBe(true);
+    dispose();
+  });
+
   it('uses `by` for the active value', () => {
     const [state, dispose] = withRoot(() =>
       createSingleSelectState<User>({
