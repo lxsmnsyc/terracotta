@@ -1,5 +1,13 @@
 # terracotta
 
+## 2.0.2
+
+### Patch Changes
+
+- f8a7007: A toggleable single select state no longer calls `by` with `undefined` when nothing is selected. A `by` such as `(a, b) => a.id === b.id` threw a `TypeError` on the first `select` in that case.
+- c480951: `Slider` and `Spinbutton` no longer jump to `Infinity` or to `max` when the step arithmetic overflows. That happened for a typed value near the largest float, such as `1.797693134862316e+307` with a `step` of `0.1`, and for a `step` below about `1e-300`. The value is kept as given, clamped to `min` and `max`.
+- a2077a4: `Slider` and `Spinbutton` no longer throw a `RangeError` when `step`, `min` or `max` has more than 100 decimals, such as `1e-101`. Such values are now rounded to 100 decimals and kept inside the range.
+
 ## 2.0.1
 
 ### Patch Changes
