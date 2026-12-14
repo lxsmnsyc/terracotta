@@ -219,6 +219,7 @@
     "solid-use": "^1.0.0"
   },
   "devDependencies": {
+    "@fast-check/vitest": "catalog:",
     "@playwright/test": "catalog:",
     "@solidjs/testing-library": "catalog:",
     "@solidjs/vite-plugin": "catalog:",
@@ -226,6 +227,7 @@
     "@testing-library/jest-dom": "catalog:",
     "@types/node": "catalog:",
     "@vitest/browser-playwright": "catalog:",
+    "fast-check": "catalog:",
     "jsdom": "catalog:",
     "solid-js": "catalog:",
     "tsdown": "catalog:",

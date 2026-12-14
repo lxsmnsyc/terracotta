@@ -4,6 +4,7 @@ import { createPresence } from '../../utils/create-presence';
 import type { HeadlessProps } from '../../utils/dynamic-prop';
 import { renderChildren } from '../../utils/render-children';
 import { createDisabledState } from '../../utils/state-props';
+import { countDecimals } from '../../utils/step';
 import type { SpinbuttonStateProperties, SpinbuttonStateRenderProps } from './SpinbuttonContext';
 import { SpinbuttonContext } from './SpinbuttonContext';
 import { SPINBUTTON_TAG } from './tags';
@@ -70,17 +71,6 @@ const SPINBUTTON_OPTIONS = [
   'onChange',
 ] as const;
 
-/**
- * The number of decimals in `value`, so stepped values do not drift. It reads
- * exponent forms such as `1e-7` too.
- */
-function decimalsOf(value: number): number {
-  const [mantissa, exponent] = String(value).split('e');
-  const index = mantissa.indexOf('.');
-  const digits = index === -1 ? 0 : mantissa.length - index - 1;
-  return Math.max(0, digits - Number(exponent ?? 0));
-}
-
 function defaultParse(text: string): number {
   return text.trim() === '' ? Number.NaN : Number(text);
 }
@@ -135,7 +125,7 @@ export function Spinbutton<T extends ValidComponent = 'div'>(
     const size = step();
     const snapped = Math.round((value - base) / size) * size + base;
     // The grid starts at `base`, so its decimals count as much as the step's.
-    return Number(clamp(snapped).toFixed(Math.max(decimalsOf(base), decimalsOf(size))));
+    return Number(clamp(snapped).toFixed(Math.max(countDecimals(base), countDecimals(size))));
   }
 
   const [internal, setInternal] = createSignal(

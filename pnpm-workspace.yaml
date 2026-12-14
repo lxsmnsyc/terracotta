@@ -15,6 +15,7 @@ minimumReleaseAgeExclude:
   - 'solid-use@1.0.0'
 catalog:
   '@changesets/cli': ^3.0.3
+  '@fast-check/vitest': ^0.6.2
   '@lxsmnsyc/oxlint-config': ^0.1.2
   '@playwright/test': ^1.62.1
   '@solidjs/testing-library': 1.0.0-rc.2
@@ -24,6 +25,7 @@ catalog:
   '@testing-library/jest-dom': ^7.0.0
   '@vitest/browser-playwright': ^4.1.11
   '@types/node': ^25.5.0
+  fast-check: ^4.11.0
   jsdom: ^30.0.1
   oxfmt: ^0.62.0
   oxlint: ^1.77.0

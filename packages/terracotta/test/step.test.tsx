@@ -1,0 +1,220 @@
+import { fc, test } from '@fast-check/vitest';
+import type { JSX } from '@solidjs/web';
+import { cleanup, render, screen } from '@solidjs/testing-library';
+import { describe, expect, it } from 'vitest';
+import { Slider, SliderThumb, SliderTrack } from '../src/components/slider';
+import { Spinbutton, SpinbuttonInput } from '../src/components/spinbutton';
+import { countDecimals, snapToStep } from '../src/utils/step';
+
+// Decimal steps and bounds are where float drift shows up, so the generators
+// mix them in next to arbitrary doubles.
+const step = fc.oneof(
+  {
+    weight: 3,
+    arbitrary: fc.constantFrom(0.1, 0.2, 0.3, 0.01, 0.05, 0.25, 2.5, 1, 7, 1e-7, 0.1 + 0.2),
+  },
+  { weight: 1, arbitrary: fc.double({ min: 1e-6, max: 1e3, noNaN: true }) },
+);
+// A bound with more than 100 decimals cannot be printed by toFixed, so the
+// generated ones stay clear of subnormals. An example below covers them.
+const bound = fc.oneof(
+  fc.constantFrom(0, 0.1, -0.3, 1.15, -5, 0.05, 100),
+  fc
+    .double({ min: -1e4, max: 1e4, noNaN: true })
+    .map((value) => (Math.abs(value) < 1e-9 ? 0 : value)),
+);
+const span = fc.oneof(
+  fc.constantFrom(0, 1, 0.7, 10.05, 100),
+  fc.double({ min: 0, max: 1e4, noNaN: true }),
+);
+const grid = fc.record({ min: bound, span, step }).map(({ min, span: size, step: unit }) => ({
+  min,
+  max: min + size,
+  step: unit,
+}));
+
+type Grid = { min: number; max: number; step: number };
+
+// Adding 0 turns -0 into 0: aria-valuenow cannot carry the sign, and the
+// step laws do not care about it.
+function snapOn(value: number, { min, max, step: unit }: Grid): number {
+  return snapToStep(value, min, max, unit) + 0;
+}
+
+function generateValueNear({ min, max }: Grid): fc.Arbitrary<number> {
+  const reach = max - min + 1;
+  return fc.oneof(
+    fc.constantFrom(min, max),
+    fc.double({ min: min - reach, max: max + reach, noNaN: true }),
+  );
+}
+
+function generateGridAndValue(): fc.Arbitrary<[Grid, number]> {
+  return grid.chain((g) => fc.tuple(fc.constant(g), generateValueNear(g)));
+}
+
+describe('countDecimals', () => {
+  test.prop([fc.double({ noNaN: true, noDefaultInfinity: true })])(
+    'gives a digit count toFixed accepts and that keeps the value',
+    (value) => {
+      const digits = countDecimals(value);
+      expect(digits).toBeGreaterThanOrEqual(0);
+      expect(digits).toBeLessThanOrEqual(100);
+      if (digits < 100) {
+        // toFixed drops the sign of -0.
+        expect(Number(value.toFixed(digits))).toBe(value + 0);
+      }
+    },
+  );
+
+  it('stops at the 100 digits toFixed allows', () => {
+    expect(countDecimals(1e-101)).toBe(100);
+  });
+});
+
+describe('snapToStep', () => {
+  test.prop([generateGridAndValue()])('stays inside the range', ([g, value]) => {
+    const result = snapOn(value, g);
+    expect(result).toBeGreaterThanOrEqual(g.min);
+    expect(result).toBeLessThanOrEqual(g.max);
+  });
+
+  test.prop([generateGridAndValue()])('lands on the grid or on the maximum', ([g, value]) => {
+    const result = snapOn(value, g);
+    if (result !== g.max) {
+      const steps = (result - g.min) / g.step;
+      // Subtracting two values near 1e4 keeps only their last bits right, so
+      // the allowed error grows with their size and shrinks with the step.
+      const ulps = (Math.max(Math.abs(result), Math.abs(g.min), 1) * Number.EPSILON * 8) / g.step;
+      expect(Math.abs(steps - Math.round(steps))).toBeLessThanOrEqual(1e-9 + ulps);
+    }
+  });
+
+  test.prop([generateGridAndValue()])(
+    'keeps no more decimals than the minimum and the step',
+    ([g, value]) => {
+      const result = snapOn(value, g);
+      if (result !== g.max) {
+        const allowed = Math.max(countDecimals(g.min), countDecimals(g.step));
+        expect(countDecimals(result)).toBeLessThanOrEqual(allowed);
+      }
+    },
+  );
+
+  test.prop([grid, fc.integer({ min: 0, max: 60 })])(
+    'keeps no more decimals after many steps',
+    (g, count) => {
+      let current = g.min;
+      for (let i = 0; i < count; i += 1) {
+        current = snapOn(current + g.step, g);
+      }
+      if (current !== g.max) {
+        const allowed = Math.max(countDecimals(g.min), countDecimals(g.step));
+        expect(countDecimals(current)).toBeLessThanOrEqual(allowed);
+      }
+    },
+  );
+
+  test.prop([generateGridAndValue()])('changes nothing when applied twice', ([g, value]) => {
+    const once = snapOn(value, g);
+    expect(snapOn(once, g)).toBe(once);
+  });
+
+  test.prop([
+    grid.chain((g) => fc.tuple(fc.constant(g), generateValueNear(g), generateValueNear(g))),
+  ])('keeps the order of its inputs', ([g, a, b]) => {
+    const [low, high] = a <= b ? [a, b] : [b, a];
+    expect(snapOn(low, g)).toBeLessThanOrEqual(snapOn(high, g));
+  });
+
+  test.prop([grid, fc.integer({ min: 0, max: 60 })])(
+    'reaches the same value one step at a time as in one jump',
+    (g, count) => {
+      let current = g.min;
+      for (let i = 0; i < count; i += 1) {
+        current = snapOn(current + g.step, g);
+      }
+      expect(current).toBe(snapOn(g.min + count * g.step, g));
+    },
+  );
+
+  test.prop([grid, fc.integer({ min: 0, max: 60 })])(
+    'steps back down to the minimum without drifting',
+    (g, count) => {
+      fc.pre(g.min + count * g.step < g.max);
+      let current = g.min;
+      for (let i = 0; i < count; i += 1) {
+        current = snapOn(current + g.step, g);
+      }
+      for (let i = 0; i < count; i += 1) {
+        current = snapOn(current - g.step, g);
+      }
+      expect(current).toBe(g.min + 0);
+    },
+  );
+
+  it('stays inside a range whose bounds have more than 100 decimals', () => {
+    const min = 5e-324;
+    expect(snapToStep(0, min, 1, 0.1)).toBe(min);
+    expect(snapToStep(-1, -min, 1, 0.1)).toBeGreaterThanOrEqual(-min);
+  });
+});
+
+// Called inside the Slider, so each thumb finds its context.
+function renderThumbs(count: number): JSX.Element[] {
+  const thumbs: JSX.Element[] = [];
+  for (let index = 0; index < count; index += 1) {
+    thumbs.push(<SliderThumb index={index} aria-label={`Thumb ${index}`} />);
+  }
+  return thumbs;
+}
+
+describe('Slider values', () => {
+  test.prop([
+    grid.chain((g) =>
+      fc.tuple(fc.constant(g), fc.array(generateValueNear(g), { minLength: 1, maxLength: 4 })),
+    ),
+  ])('start sorted, inside the range and snapped', ([g, values]) => {
+    const expected: number[] = [];
+    for (const value of values) {
+      expected.push(snapOn(value, g));
+    }
+    expected.sort((a, b) => a - b);
+    try {
+      render(() => (
+        <Slider defaultValue={values} min={g.min} max={g.max} step={g.step}>
+          <SliderTrack>{renderThumbs(values.length)}</SliderTrack>
+        </Slider>
+      ));
+      const shown: number[] = [];
+      for (const thumb of screen.getAllByRole('slider')) {
+        shown.push(Number(thumb.getAttribute('aria-valuenow')));
+      }
+      expect(shown).toEqual(expected);
+    } finally {
+      cleanup();
+    }
+  });
+
+  it('renders with a step too small for toFixed', () => {
+    render(() => (
+      <Slider defaultValue={50} step={1e-101}>
+        <SliderTrack>
+          <SliderThumb aria-label="Volume" />
+        </SliderTrack>
+      </Slider>
+    ));
+    expect(screen.getByRole('slider')).toHaveAttribute('aria-valuenow', '50');
+  });
+});
+
+describe('Spinbutton values', () => {
+  it('renders with a step too small for toFixed', () => {
+    render(() => (
+      <Spinbutton defaultValue={5} step={1e-101}>
+        <SpinbuttonInput aria-label="Quantity" />
+      </Spinbutton>
+    ));
+    expect(screen.getByRole('spinbutton')).toHaveAttribute('aria-valuenow', '5');
+  });
+});
